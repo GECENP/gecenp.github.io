@@ -1,0 +1,179 @@
+/* Monta o site a partir de js/dados.js. Não precisa editar este arquivo. */
+(function () {
+  const $ = (s, el = document) => el.querySelector(s);
+  const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+  const esc = (t) => String(t ?? "").replace(/[&<>"']/g, (c) =>
+    ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+  const ICONES = {
+    folha: '<path d="M5 19c0-8 5-14 15-15-1 10-7 15-15 15zm0 0 7-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
+    solo: '<path d="M3 9h18M3 14h18M3 19h18M8 9V4m4 5V6m4 3V3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
+    gota: '<path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z" fill="none" stroke="currentColor" stroke-width="1.8"/>',
+    grafico: '<path d="M4 20V4m0 16h16M8 16v-4m4 4V8m4 8v-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>'
+  };
+  const CATEGORIAS = { professor: "Professor(a)", pos: "Pós-graduação", graduacao: "Graduação", egresso: "Egresso(a)" };
+  const iniciais = (nome) => nome.replace(/^(Prof\.?|Profa\.?|Dr\.?|Dra\.?)\s+/gi, "").replace(/^(Dr\.?|Dra\.?)\s+/i, "")
+    .split(" ").filter(Boolean).slice(0, 2).map((p) => p[0]).join("").toUpperCase();
+
+  /* ---- Textos do grupo ---- */
+  $$("[data-sigla]").forEach((e) => (e.textContent = GRUPO.sigla));
+  $("[data-sigla-grande]").textContent = GRUPO.sigla;
+  $("[data-instituicao]").textContent = GRUPO.instituicao;
+  $("[data-frase]").textContent = GRUPO.frase;
+  $("[data-nome-completo]").textContent = GRUPO.nomeCompleto;
+  $("[data-sobre]").textContent = GRUPO.sobre;
+  $("[data-email]").href = "mailto:" + GRUPO.email;
+  $("[data-email]").textContent = GRUPO.email;
+  $("[data-instagram]").href = GRUPO.instagram;
+  $("[data-whatsapp]").href = GRUPO.whatsapp;
+  $("#ano").textContent = new Date().getFullYear();
+
+  const inscricao = $("#botaoInscricao");
+  if (GRUPO.formularioInscricao) {
+    inscricao.href = GRUPO.formularioInscricao; inscricao.target = "_blank"; inscricao.rel = "noopener";
+  } else {
+    inscricao.href = "#contato"; inscricao.textContent = "Fale com a gente";
+  }
+
+  /* ---- Linhas de pesquisa (abrem ao clicar) ---- */
+  $("#linhas").innerHTML = LINHAS.map((l) => `
+    <div class="linha" role="button" tabindex="0" aria-expanded="false">
+      <span class="linha-icone"><svg viewBox="0 0 24 24" width="22" height="22">${ICONES[l.icone] || ICONES.folha}</svg></span>
+      <h3>${esc(l.titulo)}</h3>
+      <p>${esc(l.resumo)}</p>
+      <div class="linha-mais"><div><p>${esc(l.texto)}</p></div></div>
+      <span class="linha-seta">Saiba mais</span>
+    </div>`).join("");
+  $$(".linha").forEach((b) => {
+    const alternar = () => {
+      const aberta = b.classList.toggle("aberta");
+      b.setAttribute("aria-expanded", aberta);
+      $(".linha-seta", b).textContent = aberta ? "Fechar" : "Saiba mais";
+    };
+    b.addEventListener("click", alternar);
+    b.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); alternar(); } });
+  });
+
+  /* ---- Integrantes com filtro e busca ---- */
+  let categoria = "todos";
+  const ordem = ["professor", "pos", "graduacao", "egresso"];
+  function mostrarPessoas() {
+    const termo = $("#buscaNome").value.trim().toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+    const lista = INTEGRANTES
+      .filter((p) => categoria === "todos" || p.categoria === categoria)
+      .filter((p) => p.nome.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").includes(termo))
+      .sort((a, b) => ordem.indexOf(a.categoria) - ordem.indexOf(b.categoria));
+    $("#pessoas").innerHTML = lista.map((p) => `
+      <article class="pessoa">
+        ${p.foto ? `<img class="pessoa-foto" src="${esc(p.foto)}" alt="Foto de ${esc(p.nome)}" loading="lazy">`
+                 : `<div class="pessoa-foto" aria-hidden="true">${esc(iniciais(p.nome))}</div>`}
+        <h3>${esc(p.nome)}</h3>
+        <p class="funcao">${esc(p.funcao)}</p>
+        <span class="etiqueta">${esc(p.categoria === "egresso" ? CATEGORIAS.egresso : (p.linha || CATEGORIAS[p.categoria]))}</span>
+        ${p.hoje ? `<p class="hoje"><strong>Hoje:</strong> ${esc(p.hoje)}</p>` : ""}
+        ${p.lattes ? `<a class="link-lattes" href="${esc(p.lattes)}" target="_blank" rel="noopener">Currículo Lattes
+          <svg viewBox="0 0 24 24" width="14" height="14"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>` : ""}
+      </article>`).join("");
+    $("#semPessoas").hidden = lista.length > 0;
+  }
+  $$("#filtroCategoria .aba").forEach((b) => b.addEventListener("click", () => {
+    $$("#filtroCategoria .aba").forEach((x) => x.classList.remove("ativa"));
+    b.classList.add("ativa"); categoria = b.dataset.cat; mostrarPessoas();
+  }));
+  $("#buscaNome").addEventListener("input", mostrarPessoas);
+  mostrarPessoas();
+
+  /* ---- Notícias (mais recentes primeiro) ---- */
+  const fmtData = (d) => new Date(d + "T12:00:00").toLocaleDateString("pt-BR", { day: "2-digit", month: "long", year: "numeric" });
+  $("#listaNoticias").innerHTML = [...NOTICIAS].sort((a, b) => b.data.localeCompare(a.data)).map((n) => `
+    <article class="noticia">
+      ${n.foto ? `<img class="noticia-foto" src="${esc(n.foto)}" alt="" loading="lazy">` : ""}
+      <div class="noticia-corpo">
+        <time datetime="${esc(n.data)}">${fmtData(n.data)}</time>
+        <h3>${esc(n.titulo)}</h3>
+        <p>${esc(n.texto)}</p>
+      </div>
+    </article>`).join("");
+
+  /* ---- Publicações com filtro por ano ---- */
+  const anos = [...new Set(PUBLICACOES.map((p) => p.ano))].sort((a, b) => b - a);
+  $("#filtroAno").innerHTML = ['<button class="aba ativa" data-ano="todos">Todas</button>']
+    .concat(anos.map((a) => `<button class="aba" data-ano="${a}">${a}</button>`)).join("");
+  function mostrarPub(ano) {
+    $("#listaPub").innerHTML = PUBLICACOES.filter((p) => ano === "todos" || String(p.ano) === ano)
+      .sort((a, b) => b.ano - a.ano).map((p) => `
+      <li class="pub">
+        <span class="pub-ano">${p.ano}</span>
+        <div><h3>${esc(p.titulo)}</h3><p>${esc(p.autores)} · <em>${esc(p.revista)}</em> · ${esc(p.tipo)}</p></div>
+        ${p.link ? `<a href="${esc(p.link)}" target="_blank" rel="noopener">Acessar →</a>` : "<span></span>"}
+      </li>`).join("");
+  }
+  $$("#filtroAno .aba").forEach((b) => b.addEventListener("click", () => {
+    $$("#filtroAno .aba").forEach((x) => x.classList.remove("ativa"));
+    b.classList.add("ativa"); mostrarPub(b.dataset.ano);
+  }));
+  mostrarPub("todos");
+
+  /* ---- Galeria com foto ampliada ---- */
+  $("#listaGaleria").innerHTML = GALERIA.map((g) => `
+    <figure class="foto-galeria">
+      ${g.foto ? `<img src="${esc(g.foto)}" alt="${esc(g.legenda)}" loading="lazy">` : `<div class="foto-vazia">Foto</div>`}
+      <figcaption>${esc(g.legenda)}</figcaption>
+    </figure>`).join("");
+  $$(".foto-galeria img").forEach((img) => img.addEventListener("click", () => {
+    const camada = document.createElement("div");
+    camada.className = "ampliada";
+    camada.innerHTML = `<img src="${img.src}" alt="${esc(img.alt)}">`;
+    camada.addEventListener("click", () => camada.remove());
+    document.body.appendChild(camada);
+  }));
+
+  /* ---- Perguntas frequentes ---- */
+  $("#listaPerguntas").innerHTML = PERGUNTAS.map((q) =>
+    `<details><summary>${esc(q.p)}</summary><p>${esc(q.r)}</p></details>`).join("");
+
+  /* ---- Downloads ---- */
+  $("#listaDownloads").innerHTML = DOWNLOADS.map((d) => {
+    const conteudo = `<span class="download-formato">${esc(d.formato)}</span>
+      <div><h3>${esc(d.titulo)}</h3><p>${esc(d.arquivo ? d.descricao : "Em breve.")}</p></div>`;
+    return d.arquivo ? `<a class="download" href="${esc(d.arquivo)}" download>${conteudo}</a>`
+                     : `<div class="download indisponivel">${conteudo}</div>`;
+  }).join("");
+
+  /* ---- Contadores animados ---- */
+  const totais = {
+    membros: INTEGRANTES.filter((p) => p.categoria !== "egresso").length,
+    linhas: LINHAS.length,
+    publicacoes: PUBLICACOES.length,
+    anos: Math.max(1, new Date().getFullYear() - GRUPO.anoFundacao)
+  };
+  const contar = (el) => {
+    const alvo = totais[el.dataset.contar] || 0, inicio = performance.now(), dur = 1200;
+    const passo = (t) => {
+      const k = Math.min(1, (t - inicio) / dur);
+      el.textContent = Math.round(alvo * (1 - Math.pow(1 - k, 3)));
+      if (k < 1) requestAnimationFrame(passo);
+    };
+    requestAnimationFrame(passo);
+  };
+  const obs = new IntersectionObserver((entradas) => entradas.forEach((e) => {
+    if (e.isIntersecting) { $$("[data-contar]").forEach(contar); obs.disconnect(); }
+  }), { threshold: 0.4 });
+  obs.observe($("#numeros"));
+
+  /* ---- Menu do celular, modo escuro e voltar ao topo ---- */
+  $("#menuAbrir").addEventListener("click", () => $("#menu").classList.toggle("aberto"));
+  $$("#menu a").forEach((a) => a.addEventListener("click", () => $("#menu").classList.remove("aberto")));
+
+  const raiz = document.documentElement;
+  try { if (localStorage.getItem("tema") === "escuro") raiz.dataset.tema = "escuro"; } catch (e) {}
+  $("#tema").addEventListener("click", () => {
+    const escuro = raiz.dataset.tema !== "escuro";
+    if (escuro) raiz.dataset.tema = "escuro"; else delete raiz.dataset.tema;
+    try { localStorage.setItem("tema", escuro ? "escuro" : "claro"); } catch (e) {}
+  });
+
+  const voltar = $("#voltarTopo");
+  window.addEventListener("scroll", () => voltar.classList.toggle("visivel", scrollY > 700), { passive: true });
+  voltar.addEventListener("click", () => scrollTo({ top: 0 }));
+})();
