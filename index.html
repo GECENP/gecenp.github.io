@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GECENP — UFMS Chapadão do Sul</title>
+  <meta name="description" content="Grupo de pesquisa em agronomia da UFMS, Câmpus de Chapadão do Sul.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+
+<header class="topo" id="topo">
+  <div class="container topo-linha">
+    <a href="#inicio" class="marca">
+      <span class="marca-selo">G</span>
+      <span class="marca-texto" data-sigla>GECENP</span>
+    </a>
+    <nav class="menu" id="menu">
+      <a href="#sobre">Sobre</a>
+      <a href="#integrantes">Integrantes</a>
+      <a href="#noticias">Notícias</a>
+      <a href="#publicacoes">Publicações</a>
+      <a href="#participar">Participar</a>
+      <a href="#contato">Contato</a>
+      <a href="area-membros.html" class="menu-membros">Área de membros</a>
+    </nav>
+    <div class="topo-acoes">
+      <button class="botao-icone" id="tema" aria-label="Alternar modo escuro">
+        <svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg>
+      </button>
+      <button class="botao-icone menu-abrir" id="menuAbrir" aria-label="Abrir menu">
+        <svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- INÍCIO -->
+  <section class="capa" id="inicio">
+    <div class="capa-fundo" aria-hidden="true"></div>
+    <div class="container capa-conteudo">
+      <p class="sobretitulo" data-instituicao></p>
+      <h1 data-sigla-grande>GECENP</h1>
+      <p class="capa-frase" data-frase></p>
+      <div class="capa-botoes">
+        <a href="#integrantes" class="botao">Conheça a equipe</a>
+        <a href="#participar" class="botao botao-claro">Quero participar</a>
+      </div>
+    </div>
+    <div class="container numeros" id="numeros">
+      <div class="numero"><strong data-contar="membros">0</strong><span>integrantes</span></div>
+      <div class="numero"><strong data-contar="linhas">0</strong><span>linhas de pesquisa</span></div>
+      <div class="numero"><strong data-contar="publicacoes">0</strong><span>publicações</span></div>
+      <div class="numero"><strong data-contar="anos">0</strong><span>anos de grupo</span></div>
+    </div>
+  </section>
+
+  <!-- SOBRE -->
+  <section class="secao" id="sobre">
+    <div class="container">
+      <div class="cabecalho-secao">
+        <p class="sobretitulo">Quem somos</p>
+        <h2 data-nome-completo></h2>
+        <p class="texto-largo" data-sobre></p>
+      </div>
+      <div class="grade-linhas" id="linhas"></div>
+    </div>
+  </section>
+
+  <!-- INTEGRANTES -->
+  <section class="secao secao-alt" id="integrantes">
+    <div class="container">
+      <div class="cabecalho-secao">
+        <p class="sobretitulo">Equipe</p>
+        <h2>Integrantes</h2>
+        <p class="texto-largo">Clique em “Currículo Lattes” para ver a formação e a produção completa de cada pessoa.</p>
+      </div>
+      <div class="filtros">
+        <div class="abas" id="filtroCategoria" role="tablist">
+          <button class="aba ativa" data-cat="todos">Todos</button>
+          <button class="aba" data-cat="professor">Professores</button>
+          <button class="aba" data-cat="pos">Pós-graduação</button>
+          <button class="aba" data-cat="graduacao">Graduação</button>
+          <button class="aba" data-cat="egresso">Egressos</button>
+        </div>
+        <input type="search" id="buscaNome" class="campo" placeholder="Buscar por nome…" aria-label="Buscar integrante">
+      </div>
+      <div class="grade-pessoas" id="pessoas"></div>
+      <p class="vazio" id="semPessoas" hidden>Ninguém encontrado com esse nome.</p>
+    </div>
+  </section>
+
+  <!-- NOTÍCIAS -->
+  <section class="secao" id="noticias">
+    <div class="container">
+      <div class="cabecalho-secao">
+        <p class="sobretitulo">Mural</p>
+        <h2>Notícias</h2>
+      </div>
+      <div class="grade-noticias" id="listaNoticias"></div>
+    </div>
+  </section>
+
+  <!-- PUBLICAÇÕES -->
+  <section class="secao secao-alt" id="publicacoes">
+    <div class="container">
+      <div class="cabecalho-secao">
+        <p class="sobretitulo">Produção científica</p>
+        <h2>Publicações</h2>
+      </div>
+      <div class="filtros">
+        <div class="abas" id="filtroAno"></div>
+      </div>
+      <ol class="lista-pub" id="listaPub"></ol>
+    </div>
+  </section>
+
+  <!-- GALERIA -->
+  <section class="secao" id="galeria">
+    <div class="container">
+      <div class="cabecalho-secao">
+        <p class="sobretitulo">No campo</p>
+        <h2>Galeria</h2>
+      </div>
+      <div class="grade-galeria" id="listaGaleria"></div>
+    </div>
+  </section>
+
+  <!-- PARTICIPAR -->
+  <section class="secao secao-alt" id="participar">
+    <div class="container duas-colunas">
+      <div>
+        <p class="sobretitulo">Faça parte</p>
+        <h2>Quero participar</h2>
+        <p>O grupo recebe alunos de graduação e pós-graduação interessados em pesquisa de campo. Você aprende a planejar, conduzir e analisar experimentos, e a transformar os resultados em trabalhos científicos.</p>
+        <a href="#" class="botao" id="botaoInscricao">Fazer inscrição</a>
+        <p class="nota" id="notaInscricao">As inscrições abrem no início de cada semestre.</p>
+      </div>
+      <div>
+        <h3 class="titulo-pequeno">Perguntas frequentes</h3>
+        <div class="perguntas" id="listaPerguntas"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DOWNLOADS -->
+  <section class="secao" id="downloads">
+    <div class="container">
+      <div class="cabecalho-secao">
+        <p class="sobretitulo">Materiais</p>
+        <h2>Modelos para baixar</h2>
+      </div>
+      <div class="grade-downloads" id="listaDownloads"></div>
+    </div>
+  </section>
+
+  <!-- CONTATO -->
+  <section class="secao secao-escura" id="contato">
+    <div class="container duas-colunas">
+      <div>
+        <p class="sobretitulo">Fale com a gente</p>
+        <h2>Contato</h2>
+        <ul class="contatos">
+          <li><a data-email href="#">E-mail</a></li>
+          <li><a data-instagram href="#" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a data-whatsapp href="#" target="_blank" rel="noopener">WhatsApp</a></li>
+        </ul>
+        <p class="nota-clara">UFMS — Câmpus de Chapadão do Sul<br>Rodovia MS-306, km 105 — Chapadão do Sul, MS</p>
+      </div>
+      <div class="mapa">
+        <iframe title="Mapa da UFMS Chapadão do Sul" loading="lazy"
+          src="https://www.google.com/maps?q=UFMS+Chapad%C3%A3o+do+Sul&output=embed"></iframe>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="rodape">
+  <div class="container rodape-linha">
+    <p>© <span id="ano"></span> <span data-sigla>GECENP</span> · Universidade Federal de Mato Grosso do Sul</p>
+    <div class="parceiros">
+      <span class="parceiro">UFMS</span>
+      <span class="parceiro">CNPq</span>
+      <span class="parceiro">Fundect</span>
+    </div>
+  </div>
+</footer>
+
+<button class="voltar-topo" id="voltarTopo" aria-label="Voltar ao topo">↑</button>
+
+<script src="js/dados.js"></script>
+<script src="js/principal.js"></script>
+</body>
+</html>
