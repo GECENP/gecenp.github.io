@@ -6,6 +6,7 @@
 
 const GRUPO = {
   sigla: "GECENP",
+  repositorio: "gabrielcanzi22/gecenp", // usuario/repositorio no GitHub (troque se mudar de conta)
   logo: "folhas.png",        // ícone do topo do site
   logoCompleto: "logo.png",  // logo inteiro, aparece em "Quem somos"
   nomeCompleto: "Grupo de Estudos do Cerrado em Nutrição de Plantas",

@@ -107,6 +107,30 @@
       </div>
     </article>`).join("");
 
+  /* ---- Agro hoje: lê o arquivo atualizado todo dia pelo GitHub ---- */
+  (async () => {
+    const fontes = [];
+    if (GRUPO.repositorio) fontes.push(`https://raw.githubusercontent.com/${GRUPO.repositorio}/main/noticias-agro.json`);
+    fontes.push("noticias-agro.json");
+    for (const url of fontes) {
+      try {
+        const r = await fetch(url + "?v=" + Date.now(), { cache: "no-store" });
+        if (!r.ok) continue;
+        const dados = await r.json();
+        if (!dados.itens || !dados.itens.length) continue;
+        $("#listaAgro").innerHTML = dados.itens.slice(0, 6).map((n) => `
+          <li><a href="${esc(n.link)}" target="_blank" rel="noopener">
+            <span class="agro-titulo">${esc(n.titulo)}</span>
+            <span class="agro-fonte">${esc(n.fonte)}${n.data ? " · " + new Date(n.data).toLocaleDateString("pt-BR", { day: "2-digit", month: "short" }) : ""}</span>
+          </a></li>`).join("");
+        if (dados.atualizado) $("#agroData").textContent = "Atualizado em " +
+          new Date(dados.atualizado).toLocaleString("pt-BR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
+        $("#agroHoje").hidden = false;
+        return;
+      } catch (e) { /* tenta a próxima fonte */ }
+    }
+  })();
+
   /* ---- Publicações com filtro por ano ---- */
   const anos = [...new Set(PUBLICACOES.map((p) => p.ano))].sort((a, b) => b - a);
   $("#filtroAno").innerHTML = ['<button class="aba ativa" data-ano="todos">Todas</button>']
