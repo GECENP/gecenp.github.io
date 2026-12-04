@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
   <title>Área de membros — GECENP</title>
+  <link rel="icon" href="folhas.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -51,7 +52,7 @@
 
 <header class="topo">
   <div class="container topo-linha">
-    <a href="index.html" class="marca"><span class="marca-selo">G</span><span class="marca-texto">GECENP</span></a>
+    <a href="index.html" class="marca"><span class="marca-selo">G</span><span class="marca-texto" data-sigla>GECENP</span></a>
     <a href="index.html" style="margin-left:auto;font-size:.93rem;color:var(--texto-suave);text-decoration:none">← Voltar ao site</a>
   </div>
 </header>
@@ -83,9 +84,12 @@
   </div>
 </main>
 
+<script src="dados.js"></script>
 <script src="cofre.js"></script>
 <script src="membros-trancado.js"></script>
 <script>
+  document.querySelectorAll("[data-sigla]").forEach((e) => (e.textContent = GRUPO.sigla));
+  if (GRUPO.logo) document.querySelectorAll(".marca-selo").forEach((s) => (s.outerHTML = '<img class="marca-logo" src="' + GRUPO.logo + '" alt="Logo">'));
   try { if (localStorage.getItem("tema") === "escuro") document.documentElement.dataset.tema = "escuro"; } catch (e) {}
 
   const form = document.getElementById("formSenha");

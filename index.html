@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>GECENP — UFMS Chapadão do Sul</title>
+  <title>GECENP — Grupo de Estudos do Cerrado em Nutrição de Plantas | UFMS</title>
+  <link rel="icon" href="folhas.png">
   <meta name="description" content="Grupo de pesquisa em agronomia da UFMS, Câmpus de Chapadão do Sul.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -62,10 +63,13 @@
   <!-- SOBRE -->
   <section class="secao" id="sobre">
     <div class="container">
-      <div class="cabecalho-secao">
+      <div class="cabecalho-secao sobre-topo">
+        <img class="logo-sobre" data-logo-completo alt="" hidden>
+        <div>
         <p class="sobretitulo">Quem somos</p>
         <h2 data-nome-completo></h2>
         <p class="texto-largo" data-sobre></p>
+        </div>
       </div>
       <div class="grade-linhas" id="linhas"></div>
     </div>
@@ -77,16 +81,10 @@
       <div class="cabecalho-secao">
         <p class="sobretitulo">Equipe</p>
         <h2>Integrantes</h2>
-        <p class="texto-largo">Clique em “Currículo Lattes” para ver a formação e a produção completa de cada pessoa.</p>
+        <p class="texto-largo">Clique em “Lattes” ou “LinkedIn” para conhecer a formação e a trajetória de cada pessoa.</p>
       </div>
       <div class="filtros">
-        <div class="abas" id="filtroCategoria" role="tablist">
-          <button class="aba ativa" data-cat="todos">Todos</button>
-          <button class="aba" data-cat="professor">Professores</button>
-          <button class="aba" data-cat="pos">Pós-graduação</button>
-          <button class="aba" data-cat="graduacao">Graduação</button>
-          <button class="aba" data-cat="egresso">Egressos</button>
-        </div>
+        <div class="abas" id="filtroCategoria" role="tablist"></div>
         <input type="search" id="buscaNome" class="campo" placeholder="Buscar por nome…" aria-label="Buscar integrante">
       </div>
       <div class="grade-pessoas" id="pessoas"></div>

@@ -11,17 +11,19 @@
     gota: '<path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z" fill="none" stroke="currentColor" stroke-width="1.8"/>',
     grafico: '<path d="M4 20V4m0 16h16M8 16v-4m4 4V8m4 8v-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>'
   };
-  const CATEGORIAS = { professor: "Professor(a)", pos: "Pós-graduação", graduacao: "Graduação", egresso: "Egresso(a)" };
+  const CATEGORIAS = { coordenacao: "Coordenação", doutorado: "Doutorandos", mestrado: "Mestrandos", graduacao: "Graduandos", egresso: "Egressos" };
   const iniciais = (nome) => nome.replace(/^(Prof\.?|Profa\.?|Dr\.?|Dra\.?)\s+/gi, "").replace(/^(Dr\.?|Dra\.?)\s+/i, "")
     .split(" ").filter(Boolean).slice(0, 2).map((p) => p[0]).join("").toUpperCase();
 
   /* ---- Textos do grupo ---- */
   $$("[data-sigla]").forEach((e) => (e.textContent = GRUPO.sigla));
+  if (GRUPO.logo) $$(".marca-selo").forEach((s) => (s.outerHTML = `<img class="marca-logo" src="${esc(GRUPO.logo)}" alt="Logo ${esc(GRUPO.sigla)}">`));
   $("[data-sigla-grande]").textContent = GRUPO.sigla;
   $("[data-instituicao]").textContent = GRUPO.instituicao;
   $("[data-frase]").textContent = GRUPO.frase;
   $("[data-nome-completo]").textContent = GRUPO.nomeCompleto;
   $("[data-sobre]").textContent = GRUPO.sobre;
+  if (GRUPO.logoCompleto) { const l = $("[data-logo-completo]"); l.src = GRUPO.logoCompleto; l.alt = "Logo " + GRUPO.sigla; l.hidden = false; }
   $("[data-email]").href = "mailto:" + GRUPO.email;
   $("[data-email]").textContent = GRUPO.email;
   $("[data-instagram]").href = GRUPO.instagram;
@@ -56,7 +58,10 @@
 
   /* ---- Integrantes com filtro e busca ---- */
   let categoria = "todos";
-  const ordem = ["professor", "pos", "graduacao", "egresso"];
+  const ordem = Object.keys(CATEGORIAS);
+  const presentes = ordem.filter((c) => INTEGRANTES.some((p) => p.categoria === c));
+  $("#filtroCategoria").innerHTML = '<button class="aba ativa" data-cat="todos">Todos</button>' +
+    presentes.map((c) => `<button class="aba" data-cat="${c}">${CATEGORIAS[c]}</button>`).join("");
   function mostrarPessoas() {
     const termo = $("#buscaNome").value.trim().toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
     const lista = INTEGRANTES
@@ -69,10 +74,14 @@
                  : `<div class="pessoa-foto" aria-hidden="true">${esc(iniciais(p.nome))}</div>`}
         <h3>${esc(p.nome)}</h3>
         <p class="funcao">${esc(p.funcao)}</p>
-        <span class="etiqueta">${esc(p.categoria === "egresso" ? CATEGORIAS.egresso : (p.linha || CATEGORIAS[p.categoria]))}</span>
+        ${p.linha ? `<span class="etiqueta">${esc(p.linha)}</span>` : ""}
         ${p.hoje ? `<p class="hoje"><strong>Hoje:</strong> ${esc(p.hoje)}</p>` : ""}
-        ${p.lattes ? `<a class="link-lattes" href="${esc(p.lattes)}" target="_blank" rel="noopener">Currículo Lattes
-          <svg viewBox="0 0 24 24" width="14" height="14"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>` : ""}
+        <div class="links-pessoa">
+          ${p.lattes ? `<a class="link-lattes" href="${esc(p.lattes)}" target="_blank" rel="noopener">Lattes
+            <svg viewBox="0 0 24 24" width="14" height="14"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>` : ""}
+          ${p.linkedin ? `<a class="link-lattes" href="${esc(p.linkedin)}" target="_blank" rel="noopener">LinkedIn
+            <svg viewBox="0 0 24 24" width="14" height="14"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>` : ""}
+        </div>
       </article>`).join("");
     $("#semPessoas").hidden = lista.length > 0;
   }

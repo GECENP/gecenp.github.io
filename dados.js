@@ -6,16 +6,18 @@
 
 const GRUPO = {
   sigla: "GECENP",
-  nomeCompleto: "Grupo de Estudos — escreva aqui o nome completo do grupo",
+  logo: "folhas.png",        // ícone do topo do site
+  logoCompleto: "logo.png",  // logo inteiro, aparece em "Quem somos"
+  nomeCompleto: "Grupo de Estudos do Cerrado em Nutrição de Plantas",
   frase: "Pesquisa aplicada ao campo, formando profissionais para a agricultura do Cerrado.",
   instituicao: "Universidade Federal de Mato Grosso do Sul — Câmpus de Chapadão do Sul",
   anoFundacao: 2018,
   email: "contato@exemplo.com",
-  instagram: "https://instagram.com/",
+  instagram: "https://instagram.com/gecenp.ufms",
   whatsapp: "https://wa.me/5567999999999",
   formularioInscricao: "", // cole aqui o link do Google Forms (opcional)
   sobre:
-    "O GECENP reúne professores, pós-graduandos e alunos de graduação da UFMS em Chapadão do Sul. " +
+    "O GECENP (Grupo de Estudos do Cerrado em Nutrição de Plantas) reúne professores, pós-graduandos e alunos de graduação da UFMS em Chapadão do Sul. " +
     "Conduzimos experimentos de campo na Fazenda Escola e em parceria com produtores da região, " +
     "sempre com o objetivo de gerar resultados que cheguem à lavoura."
 };
@@ -36,29 +38,34 @@ const LINHAS = [
     texto: "Apoiamos o grupo no delineamento, na condução e na análise estatística dos experimentos, do campo até a publicação." }
 ];
 
-/* Integrantes. categoria: professor | pos | graduacao | egresso
-   lattes: link completo, ex.: http://lattes.cnpq.br/1234567890123456
-   foto: caminho da imagem, ex.: "maria.jpg" (deixe "" para mostrar as iniciais)
+/* Integrantes. categoria: coordenacao | doutorado | mestrado | graduacao | egresso
+   lattes: link completo, ex.: http://lattes.cnpq.br/1234567890123456 (deixe "" se ainda não tiver)
+   linkedin: link completo, ex.: https://www.linkedin.com/in/nome-da-pessoa (deixe "" se não tiver)
+   foto: nome do arquivo da foto, ex.: "cid-campos.jpg" (deixe "" para mostrar as iniciais)
    hoje: só para egressos — onde a pessoa está agora */
 const INTEGRANTES = [
-  { nome: "Prof. Dr. Nome do Orientador", funcao: "Coordenador", categoria: "professor",
-    lattes: "http://lattes.cnpq.br/0000000000000000", foto: "", linha: "Nutrição de plantas" },
-  { nome: "Profa. Dra. Nome da Professora", funcao: "Vice-coordenadora", categoria: "professor",
-    lattes: "http://lattes.cnpq.br/0000000000000000", foto: "", linha: "Fertilidade do solo" },
-  { nome: "Nome do Mestrando", funcao: "Mestrado em Agronomia", categoria: "pos",
-    lattes: "http://lattes.cnpq.br/0000000000000000", foto: "", linha: "Manejo hídrico" },
-  { nome: "Nome da Doutoranda", funcao: "Doutorado em Agronomia", categoria: "pos",
-    lattes: "http://lattes.cnpq.br/0000000000000000", foto: "", linha: "Estatística experimental" },
-  { nome: "Gabriel Canzi da Silva", funcao: "Graduação em Agronomia", categoria: "graduacao",
-    lattes: "http://lattes.cnpq.br/0000000000000000", foto: "", linha: "Nutrição de plantas" },
-  { nome: "Nome do Aluno", funcao: "Graduação em Agronomia", categoria: "graduacao",
-    lattes: "http://lattes.cnpq.br/0000000000000000", foto: "", linha: "Fertilidade do solo" },
-  { nome: "Nome da Aluna", funcao: "Graduação em Agronomia", categoria: "graduacao",
-    lattes: "http://lattes.cnpq.br/0000000000000000", foto: "", linha: "Manejo hídrico" },
-  { nome: "Nome do Egresso", funcao: "Agrônomo", categoria: "egresso",
-    lattes: "http://lattes.cnpq.br/0000000000000000", foto: "", hoje: "Consultor técnico em empresa de sementes" },
-  { nome: "Nome da Egressa", funcao: "Mestre em Agronomia", categoria: "egresso",
-    lattes: "http://lattes.cnpq.br/0000000000000000", foto: "", hoje: "Doutorado em Ciência do Solo" }
+  { nome: "Prof. Dr. Cid Campos", funcao: "Coordenador", categoria: "coordenacao", lattes: "", linkedin: "", foto: "cid-campos.jpg" },
+
+  { nome: "Leticia Monteiro", funcao: "Doutoranda · M.Sc.", categoria: "doutorado", lattes: "", linkedin: "", foto: "leticia-monteiro.jpg" },
+  { nome: "Frantzdy Luc", funcao: "Doutorando · M.Sc.", categoria: "doutorado", lattes: "", linkedin: "", foto: "frantzdy-luc.jpg" },
+
+  { nome: "Josy Martins", funcao: "Mestranda", categoria: "mestrado", lattes: "", linkedin: "", foto: "josy-martins.jpg" },
+  { nome: "Maria Luísa", funcao: "Mestranda", categoria: "mestrado", lattes: "", linkedin: "", foto: "maria-luisa.jpg" },
+
+  { nome: "Geovani Cardoso", funcao: "Graduação · Iniciação científica", categoria: "graduacao", lattes: "", linkedin: "", foto: "geovani-cardoso.jpg" },
+  { nome: "Gilson Neto", funcao: "Graduação · Iniciação científica", categoria: "graduacao", lattes: "", linkedin: "", foto: "gilson-neto.jpg" },
+  { nome: "Gustavo Casalino", funcao: "Graduação · Iniciação científica", categoria: "graduacao", lattes: "", linkedin: "", foto: "gustavo-casalino.jpg" },
+
+  { nome: "Dantes Pereira", funcao: "Graduação · Extensão", categoria: "graduacao", lattes: "", linkedin: "", foto: "dantes-pereira.jpg" },
+
+  { nome: "Mário Sérgio", funcao: "Graduação · Colaborador", categoria: "graduacao", lattes: "", linkedin: "", foto: "mario-sergio.jpg" },
+  { nome: "João Henrique", funcao: "Graduação · Colaborador", categoria: "graduacao", lattes: "", linkedin: "", foto: "joao-henrique.jpg" },
+  { nome: "Thiago Malta", funcao: "Graduação · Colaborador", categoria: "graduacao", lattes: "", linkedin: "", foto: "thiago-malta.jpg" },
+  { nome: "João Parra", funcao: "Graduação · Colaborador", categoria: "graduacao", lattes: "", linkedin: "", foto: "joao-parra.jpg" },
+  { nome: "Gabriel Canzi", funcao: "Graduação · Colaborador", categoria: "graduacao", lattes: "", linkedin: "", foto: "gabriel-canzi.jpg" }
+
+  /* Exemplo de egresso (tire as barras e asteriscos para usar):
+  , { nome: "Nome", funcao: "Mestre em Agronomia", categoria: "egresso", lattes: "", linkedin: "", foto: "", hoje: "Onde está hoje" } */
 ];
 
 /* Notícias: data no formato AAAA-MM-DD. foto opcional. */
