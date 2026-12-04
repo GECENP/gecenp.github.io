@@ -16,8 +16,8 @@ Para mudar para a conta do laboratório: *Settings → Transfer ownership* (o hi
 - **Arquivos para baixar (TCC, slides):** envie o arquivo junto com os outros e escreva o nome no campo `arquivo` em `DOWNLOADS`.
 
 ## Área de membros
-- O conteúdo fica **criptografado** em `membros-trancado.js` e só abre com a senha.
-- Senha de teste: `gecenp2026`. **Troque antes de colocar conteúdo real.**
-- Para trocar o conteúdo ou a senha: abra `trancar-conteudo.html` no computador, siga os passos e substitua o arquivo `membros-trancado.js`.
-- A senha nunca fica escrita em nenhum arquivo. Passe para os membros por WhatsApp ou pessoalmente.
-- Quando alguém sair do grupo, gere de novo com uma senha nova.
+- Todo o conteúdo fica em `membros-dados.js`: modelos, vídeos, avisos, cronograma e documentos. Edite no GitHub pelo lápis, igual ao `dados.js`.
+- Arquivos (TCC, slides, vídeos .mp4, PDFs): envie pro repositório e escreva o nome do arquivo no campo `arquivo` ou `link`.
+- O upload pelo navegador aceita arquivos de até 25 MB. Vídeo maior: use o GitHub Desktop (até 100 MB) ou poste no YouTube como "não listado" e cole o link.
+- Senha de teste: `gecenp2026`. Para trocar, abra `gerar-senha.html` no site (ex.: seuusuario.github.io/gecenp/gerar-senha.html) e cole o código em `SENHA_CODIGO`.
+- A senha protege o conteúdo dentro do site. Quem souber procurar no repositório do GitHub consegue ver os arquivos.

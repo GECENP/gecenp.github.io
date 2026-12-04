@@ -178,6 +178,8 @@ p { margin: 0 0 1em; }
   display: inline-block; font-size: .75rem; padding: .15rem .55rem; border-radius: 99px;
   background: var(--fundo-alt); color: var(--texto-suave); margin-bottom: 1rem; align-self: flex-start;
 }
+.etiqueta-destaque { display: inline-flex; align-items: center; gap: .35rem; background: var(--verde-claro); color: var(--verde-medio); font-weight: 600; }
+[data-tema="escuro"] .etiqueta-destaque { color: var(--ocre); }
 .pessoa .hoje { font-size: .86rem; margin-bottom: 1rem; }
 .links-pessoa { margin-top: auto; display: flex; gap: 1.1rem; flex-wrap: wrap; }
 .link-lattes {

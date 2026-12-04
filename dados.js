@@ -42,11 +42,12 @@ const LINHAS = [
    lattes: link completo, ex.: http://lattes.cnpq.br/1234567890123456 (deixe "" se ainda não tiver)
    linkedin: link completo, ex.: https://www.linkedin.com/in/nome-da-pessoa (deixe "" se não tiver)
    foto: nome do arquivo da foto, ex.: "cid-campos.jpg" (deixe "" para mostrar as iniciais)
+   destaque: selo opcional no card, ex.: "Desenvolvedor do site"
    hoje: só para egressos — onde a pessoa está agora */
 const INTEGRANTES = [
   { nome: "Prof. Dr. Cid Campos", funcao: "Coordenador", categoria: "coordenacao", lattes: "", linkedin: "", foto: "cid-campos.jpg" },
 
-  { nome: "Leticia Monteiro", funcao: "Doutoranda · M.Sc.", categoria: "doutorado", lattes: "", linkedin: "", foto: "leticia-monteiro.jpg" },
+  { nome: "Leticia Monteiro", funcao: "Doutoranda · M.Sc.", destaque: "Desenvolvedora do site", categoria: "doutorado", lattes: "", linkedin: "", foto: "leticia-monteiro.jpg" },
   { nome: "Frantzdy Luc", funcao: "Doutorando · M.Sc.", categoria: "doutorado", lattes: "", linkedin: "", foto: "frantzdy-luc.jpg" },
 
   { nome: "Josy Martins", funcao: "Mestranda", categoria: "mestrado", lattes: "", linkedin: "", foto: "josy-martins.jpg" },
@@ -62,7 +63,7 @@ const INTEGRANTES = [
   { nome: "João Henrique", funcao: "Graduação · Colaborador", categoria: "graduacao", lattes: "", linkedin: "", foto: "joao-henrique.jpg" },
   { nome: "Thiago Malta", funcao: "Graduação · Colaborador", categoria: "graduacao", lattes: "", linkedin: "", foto: "thiago-malta.jpg" },
   { nome: "João Parra", funcao: "Graduação · Colaborador", categoria: "graduacao", lattes: "", linkedin: "", foto: "joao-parra.jpg" },
-  { nome: "Gabriel Canzi", funcao: "Graduação · Colaborador", categoria: "graduacao", lattes: "", linkedin: "", foto: "gabriel-canzi.jpg" }
+  { nome: "Gabriel Canzi", funcao: "Graduação · Colaborador", destaque: "Desenvolvedor do site", categoria: "graduacao", lattes: "", linkedin: "", foto: "gabriel-canzi.jpg" }
 
   /* Exemplo de egresso (tire as barras e asteriscos para usar):
   , { nome: "Nome", funcao: "Mestre em Agronomia", categoria: "egresso", lattes: "", linkedin: "", foto: "", hoje: "Onde está hoje" } */
@@ -98,12 +99,6 @@ const GALERIA = [
   { foto: "", legenda: "Dia de campo" },
   { foto: "", legenda: "Colheita das parcelas" },
   { foto: "", legenda: "Equipe do grupo" }
-];
-
-/* Arquivos para baixar: envie o arquivo junto com os outros e escreva o nome aqui. */
-const DOWNLOADS = [
-  { titulo: "Modelo de TCC", descricao: "Arquivo Word formatado nas normas ABNT/UFMS.", arquivo: "", formato: "DOCX" },
-  { titulo: "Slide padrão do grupo", descricao: "Modelo de apresentação com a identidade do grupo.", arquivo: "", formato: "PPTX" }
 ];
 
 const PERGUNTAS = [

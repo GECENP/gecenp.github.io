@@ -46,6 +46,23 @@
     .links a { color: var(--verde-medio); font-weight: 500; text-decoration: none; }
     [data-tema="escuro"] .links a { color: var(--ocre); }
     .links a:hover { text-decoration: underline; }
+    .bloco.largo { grid-column: 1 / -1; }
+    .grade-arquivos { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: .8rem; }
+    .arquivo { display: flex; gap: .9rem; align-items: center; padding: .9rem; border: 1px solid var(--borda); border-radius: 8px; text-decoration: none; transition: border-color .2s; }
+    .arquivo:hover { border-color: var(--verde-medio); }
+    .arquivo-tipo { flex: none; width: 48px; height: 48px; border-radius: 8px; display: grid; place-items: center; background: var(--verde); color: #f3efe4; font-size: .72rem; font-weight: 700; }
+    .arquivo strong, .video strong { display: block; font-size: .95rem; }
+    .arquivo small, .video small { color: var(--texto-suave); font-size: .82rem; }
+    .grade-videos { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 1rem; }
+    .video { text-decoration: none; background: none; border: 0; padding: 0; text-align: left; font: inherit; color: inherit; cursor: pointer; }
+    .indisponivel { opacity: .55; cursor: default; }
+    .modal-video { position: fixed; inset: 0; z-index: 100; background: rgba(8,12,9,.85); display: grid; place-items: center; padding: 1.25rem; }
+    .modal-caixa { position: relative; width: min(960px, 100%); }
+    .modal-caixa iframe, .modal-caixa video { width: 100%; aspect-ratio: 16/9; border: 0; border-radius: 8px; background: #000; display: block; }
+    .modal-fechar { position: absolute; top: -2.6rem; right: 0; background: none; border: 0; color: #fff; font-size: 1.4rem; cursor: pointer; }
+    .video-capa { display: grid; place-items: center; aspect-ratio: 16/9; border-radius: 8px; margin-bottom: .6rem; background: linear-gradient(135deg, var(--verde), var(--verde-medio)); transition: opacity .2s; }
+    .video:hover .video-capa { opacity: .88; }
+    .video-play { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,.92); color: var(--verde); font-size: 1rem; padding-left: 3px; }
   </style>
 </head>
 <body>
@@ -84,35 +101,82 @@
   </div>
 </main>
 
+<div class="modal-video" id="modalVideo" hidden>
+  <div class="modal-caixa">
+    <button class="modal-fechar" id="fecharVideo" aria-label="Fechar vídeo">✕</button>
+    <div id="playerVideo"></div>
+  </div>
+</div>
+
 <script src="dados.js"></script>
-<script src="cofre.js"></script>
-<script src="membros-trancado.js"></script>
+<script src="membros-dados.js"></script>
 <script>
+(function () {
+  const $ = (s) => document.querySelector(s);
+  const esc = (t) => String(t ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   document.querySelectorAll("[data-sigla]").forEach((e) => (e.textContent = GRUPO.sigla));
-  if (GRUPO.logo) document.querySelectorAll(".marca-selo").forEach((s) => (s.outerHTML = '<img class="marca-logo" src="' + GRUPO.logo + '" alt="Logo">'));
+  if (GRUPO.logo) document.querySelectorAll(".marca-selo").forEach((s) => (s.outerHTML = '<img class="marca-logo" src="' + esc(GRUPO.logo) + '" alt="Logo">'));
   try { if (localStorage.getItem("tema") === "escuro") document.documentElement.dataset.tema = "escuro"; } catch (e) {}
 
-  const form = document.getElementById("formSenha");
-  const erro = document.getElementById("erro");
-  const botao = document.getElementById("botaoEntrar");
+  async function codigo(texto) {
+    const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(texto));
+    return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("");
+  }
 
-  form.addEventListener("submit", async (e) => {
+  const youtube = (url) => { const m = String(url).match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/); return m && m[1]; };
+
+  function montar() {
+    const bloco = (titulo, html, largo) => `<section class="bloco${largo ? " largo" : ""}"><h2>${titulo}</h2>${html}</section>`;
+    const modelos = MODELOS.map((m) => {
+      const dentro = `<span class="arquivo-tipo">${esc(m.formato)}</span><span><strong>${esc(m.titulo)}</strong><small>${esc(m.arquivo ? m.descricao : "Em breve")}</small></span>`;
+      return m.arquivo ? `<a class="arquivo" href="${esc(m.arquivo)}" download>${dentro}</a>` : `<div class="arquivo indisponivel">${dentro}</div>`;
+    }).join("");
+    const videos = VIDEOS.map((v, i) => `
+      <button class="video${v.arquivo ? "" : " indisponivel"}" data-video="${i}" ${v.arquivo ? "" : "disabled"}>
+        <span class="video-capa"><span class="video-play">▶</span></span>
+        <strong>${esc(v.titulo)}</strong><small>${esc(v.arquivo ? v.descricao : "Em breve")}</small>
+      </button>`).join("");
+    const avisos = `<ul class="avisos">${AVISOS.map((a) => `<li><strong>${esc(a.data)}</strong> ${esc(a.texto)}</li>`).join("")}</ul>`;
+    const crono = `<table><thead><tr><th>Data</th><th>Atividade</th><th>Responsável</th></tr></thead><tbody>${
+      CRONOGRAMA.map((c) => `<tr><td>${esc(c.data)}</td><td>${esc(c.atividade)}</td><td>${esc(c.responsavel)}</td></tr>`).join("")}</tbody></table>`;
+    const docs = `<ul class="links">${DOCUMENTOS.map((d) => d.link
+      ? `<li><a href="${esc(d.link)}" target="_blank" rel="noopener">${esc(d.titulo)}</a></li>`
+      : `<li class="indisponivel">${esc(d.titulo)} <small>(em breve)</small></li>`).join("")}</ul>`;
+
+    $("#conteudo").innerHTML =
+      bloco("Modelos do grupo", `<div class="grade-arquivos">${modelos}</div>`, true) +
+      bloco("Vídeos: equipamentos do laboratório", `<div class="grade-videos">${videos}</div>`, true) +
+      bloco("Avisos", avisos) + bloco("Cronograma de atividades", crono) + bloco("Documentos e protocolos", docs);
+
+    document.querySelectorAll("[data-video]").forEach((b) => b.addEventListener("click", () => {
+      const v = VIDEOS[b.dataset.video], id = youtube(v.arquivo);
+      $("#playerVideo").innerHTML = id
+        ? `<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1" allow="autoplay; fullscreen" allowfullscreen title="${esc(v.titulo)}"></iframe>`
+        : `<video src="${esc(v.arquivo)}" controls autoplay playsinline></video>`;
+      $("#modalVideo").hidden = false;
+    }));
+  }
+
+  function mostrarPainel() { montar(); $("#telaEntrada").hidden = true; $("#telaPainel").hidden = false; }
+  try { if (sessionStorage.getItem("membro") === SENHA_CODIGO) mostrarPainel(); } catch (e) {}
+
+  $("#formSenha").addEventListener("submit", async (e) => {
     e.preventDefault();
-    erro.textContent = "";
-    botao.textContent = "Verificando…"; botao.disabled = true;
-    try {
-      const html = await Cofre.abrir(AREA_MEMBROS, document.getElementById("senha").value);
-      document.getElementById("conteudo").innerHTML = html;
-      document.getElementById("telaEntrada").hidden = true;
-      document.getElementById("telaPainel").hidden = false;
-    } catch (falha) {
-      erro.textContent = "Senha incorreta. Tente de novo.";
-    } finally {
-      botao.textContent = "Entrar"; botao.disabled = false;
+    $("#erro").textContent = "";
+    if (await codigo($("#senha").value) === SENHA_CODIGO) {
+      try { sessionStorage.setItem("membro", SENHA_CODIGO); } catch (e) {}
+      mostrarPainel();
+    } else {
+      $("#erro").textContent = "Senha incorreta. Tente de novo.";
     }
   });
 
-  document.getElementById("sair").addEventListener("click", () => location.reload());
+  $("#sair").addEventListener("click", () => { try { sessionStorage.removeItem("membro"); } catch (e) {} location.reload(); });
+  const fechar = () => { $("#modalVideo").hidden = true; $("#playerVideo").innerHTML = ""; };
+  $("#fecharVideo").addEventListener("click", fechar);
+  $("#modalVideo").addEventListener("click", (e) => { if (e.target.id === "modalVideo") fechar(); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") fechar(); });
+})();
 </script>
 </body>
 </html>

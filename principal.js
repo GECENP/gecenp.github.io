@@ -74,6 +74,9 @@
                  : `<div class="pessoa-foto" aria-hidden="true">${esc(iniciais(p.nome))}</div>`}
         <h3>${esc(p.nome)}</h3>
         <p class="funcao">${esc(p.funcao)}</p>
+        ${p.destaque ? `<span class="etiqueta etiqueta-destaque">
+          <svg viewBox="0 0 24 24" width="13" height="13"><path d="m8 7-5 5 5 5m8-10 5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+          ${esc(p.destaque)}</span>` : ""}
         ${p.linha ? `<span class="etiqueta">${esc(p.linha)}</span>` : ""}
         ${p.hoje ? `<p class="hoje"><strong>Hoje:</strong> ${esc(p.hoje)}</p>` : ""}
         <div class="links-pessoa">
@@ -140,14 +143,6 @@
   /* ---- Perguntas frequentes ---- */
   $("#listaPerguntas").innerHTML = PERGUNTAS.map((q) =>
     `<details><summary>${esc(q.p)}</summary><p>${esc(q.r)}</p></details>`).join("");
-
-  /* ---- Downloads ---- */
-  $("#listaDownloads").innerHTML = DOWNLOADS.map((d) => {
-    const conteudo = `<span class="download-formato">${esc(d.formato)}</span>
-      <div><h3>${esc(d.titulo)}</h3><p>${esc(d.arquivo ? d.descricao : "Em breve.")}</p></div>`;
-    return d.arquivo ? `<a class="download" href="${esc(d.arquivo)}" download>${conteudo}</a>`
-                     : `<div class="download indisponivel">${conteudo}</div>`;
-  }).join("");
 
   /* ---- Contadores animados ---- */
   const totais = {
