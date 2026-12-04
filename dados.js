@@ -38,7 +38,7 @@ const LINHAS = [
 
 /* Integrantes. categoria: professor | pos | graduacao | egresso
    lattes: link completo, ex.: http://lattes.cnpq.br/1234567890123456
-   foto: caminho da imagem, ex.: "imagens/maria.jpg" (deixe "" para mostrar as iniciais)
+   foto: caminho da imagem, ex.: "maria.jpg" (deixe "" para mostrar as iniciais)
    hoje: só para egressos — onde a pessoa está agora */
 const INTEGRANTES = [
   { nome: "Prof. Dr. Nome do Orientador", funcao: "Coordenador", categoria: "professor",
@@ -83,7 +83,7 @@ const PUBLICACOES = [
     autores: "Sobrenome, A.; Sobrenome, D.", revista: "Nome da Revista", link: "" }
 ];
 
-/* Galeria: coloque as fotos na pasta "imagens" e liste aqui. */
+/* Galeria: coloque as fotos junto com os outros arquivos e escreva o nome aqui. */
 const GALERIA = [
   { foto: "", legenda: "Instalação do experimento" },
   { foto: "", legenda: "Coleta de plantas" },
@@ -93,7 +93,7 @@ const GALERIA = [
   { foto: "", legenda: "Equipe do grupo" }
 ];
 
-/* Arquivos para baixar: coloque na pasta "arquivos" e ajuste o caminho. */
+/* Arquivos para baixar: envie o arquivo junto com os outros e escreva o nome aqui. */
 const DOWNLOADS = [
   { titulo: "Modelo de TCC", descricao: "Arquivo Word formatado nas normas ABNT/UFMS.", arquivo: "", formato: "DOCX" },
   { titulo: "Slide padrão do grupo", descricao: "Modelo de apresentação com a identidade do grupo.", arquivo: "", formato: "PPTX" }

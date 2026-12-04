@@ -1,5 +1,5 @@
 /* Conteúdo da área de membros, criptografado.
-   Para trocar: use ferramentas/trancar-conteudo.html e cole o resultado aqui. */
+   Para trocar: use trancar-conteudo.html e cole o resultado aqui. */
 const AREA_MEMBROS = {
   "sal": "+UzNfy+/oZahMJ+GB44UJA==",
   "iv": "ID5M3UESTpU2Sgvt",

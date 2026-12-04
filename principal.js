@@ -1,4 +1,4 @@
-/* Monta o site a partir de js/dados.js. Não precisa editar este arquivo. */
+/* Monta o site a partir de dados.js. Não precisa editar este arquivo. */
 (function () {
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];

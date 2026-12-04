@@ -22,7 +22,7 @@
   <ol>
     <li>Escreva ou cole abaixo o conteúdo da área de membros (em HTML, siga o modelo).</li>
     <li>Digite a senha do grupo e clique em <strong>Gerar</strong>.</li>
-    <li>Copie o resultado e substitua todo o conteúdo do arquivo <code>js/membros-trancado.js</code>.</li>
+    <li>Copie o resultado e substitua todo o conteúdo do arquivo <code>membros-trancado.js</code>.</li>
     <li>Envie o arquivo para o GitHub. A senha antiga para de funcionar e vale a nova.</li>
   </ol>
 
@@ -34,11 +34,11 @@
 
   <button id="gerar">Gerar</button>
 
-  <label for="saida">Resultado (cole em js/membros-trancado.js)</label>
+  <label for="saida">Resultado (cole em membros-trancado.js)</label>
   <textarea id="saida" readonly></textarea>
   <button id="copiar">Copiar resultado</button>
 
-  <script src="../js/cofre.js"></script>
+  <script src="cofre.js"></script>
   <script>
     fetch("conteudo-exemplo.html").then((r) => r.text())
       .then((t) => (document.getElementById("texto").value = t))
@@ -49,7 +49,7 @@
       if (senha.length < 8) { alert("Use uma senha com pelo menos 8 caracteres."); return; }
       const pacote = await Cofre.trancar(document.getElementById("texto").value, senha);
       document.getElementById("saida").value =
-        "/* Conteúdo da área de membros, criptografado.\n   Para trocar: use ferramentas/trancar-conteudo.html e cole o resultado aqui. */\n" +
+        "/* Conteúdo da área de membros, criptografado.\n   Para trocar: use trancar-conteudo.html e cole o resultado aqui. */\n" +
         "const AREA_MEMBROS = " + JSON.stringify(pacote, null, 2) + ";\n";
     });
     document.getElementById("copiar").addEventListener("click", () => {
