@@ -176,32 +176,17 @@
   if ($("#listaInsta")) { try {
   /* ---- Galeria: posts automáticos do Instagram (robô diário) ou links escolhidos ---- */
   if ($("#botaoInsta")) $("#botaoInsta").href = GRUPO.instagram;
-  const postsManuais = (typeof INSTAGRAM_POSTS !== "undefined" ? INSTAGRAM_POSTS : []).filter(Boolean);
-  function embedsManuais() {
-    $("#listaInsta").className = "grade-insta";
-    let mostrar = 6;
-    const desenhar = () => {
-    $("#listaInsta").innerHTML = postsManuais.slice(0, mostrar).map((url) => `
-      <div class="insta-item"><blockquote class="instagram-media" data-instgrm-permalink="${esc(url)}" data-instgrm-version="14">
-        <a href="${esc(url)}" target="_blank" rel="noopener">Ver esta publicação no Instagram</a>
-      </blockquote></div>`).join("");
-    if (window.instgrm) window.instgrm.Embeds.process();
-    let mais = $("#maisInsta");
-    if (!mais) {
-      mais = document.createElement("button");
-      mais.id = "maisInsta"; mais.className = "botao-mais";
-      mais.addEventListener("click", () => { mostrar += 6; desenhar(); });
-      $("#listaInsta").after(mais);
-    }
-    mais.hidden = postsManuais.length <= mostrar;
-    mais.textContent = `Ver mais vídeos (${postsManuais.length - mostrar})`;
-    };
-    desenhar();
-    if (postsManuais.length) {
-      const s = document.createElement("script");
-      s.async = true; s.src = "https://www.instagram.com/embed.js";
-      document.body.appendChild(s);
-    }
+  function chamadaInsta() {
+    $("#listaInsta").className = "insta-chamada";
+    $("#listaInsta").innerHTML = `
+      <img src="equipe.jpg" alt="Equipe do GECENP no laboratório" loading="lazy">
+      <div class="insta-chamada-texto">
+        <span class="insta-arroba">@gecenp.ufms</span>
+        <h3>Acompanhe o dia a dia do grupo</h3>
+        <p>Experimentos no campo, análises no laboratório, eventos e conquistas da equipe. Tudo isso em fotos e vídeos no nosso Instagram.</p>
+        <a class="botao" href="${esc(GRUPO.instagram)}" target="_blank" rel="noopener">Ver no Instagram</a>
+      </div>`;
+    if ($("#botaoInsta")) $("#botaoInsta").hidden = true;
   }
   (async () => {
     const fontesIg = [];
@@ -223,7 +208,7 @@
         return;
       } catch (e) { /* tenta a próxima */ }
     }
-    embedsManuais();
+    chamadaInsta();
   })();
   } catch (e) { console.error(e); } }
   const fotos = (typeof GALERIA !== "undefined" ? GALERIA : []).filter((g) => g.foto);

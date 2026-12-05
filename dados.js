@@ -252,24 +252,8 @@ const PUBLICACOES = [
     autores: "PRADO, R. D. M.; CAIONE, G.; CAMPOS, C. N. S.", revista: "Applied and Environmental Soil Science", link: "https://doi.org/10.1155/2013/581984" }
 ];
 
-/* Galeria do Instagram: cole o link de cada post ou vídeo (Reels) que deve aparecer.
-   Para pegar o link: no Instagram, abra o post > ··· > Copiar link. Os mais novos primeiro. */
-const INSTAGRAM_POSTS = [
-  "https://www.instagram.com/reel/DgOOMJfBWet/",
-  "https://www.instagram.com/reel/Df8AqafsWVqcXH5yW4NaWZXwe9B5E1kz6gufck0/",
-  "https://www.instagram.com/reel/Dfm9QsQsuno/",
-  "https://www.instagram.com/reel/DflAXBJsYpXQWj5Dj-kJ9q8CvxnQ95BN8MnOy00/",
-  "https://www.instagram.com/reel/DfH3AJwRGITDMTB9Cfr1dJD6gQWuANLcJD_aCM0/",
-  "https://www.instagram.com/reel/Dd6pXxnxDBt/",
-  "https://www.instagram.com/reel/Dc1pt1cs1fl/",
-  "https://www.instagram.com/reel/DZ52i1EMoEN/",
-  "https://www.instagram.com/reel/DZYo8NmM1K8/",
-  "https://www.instagram.com/reel/DWpYryBjqP9/",
-  "https://www.instagram.com/reel/DWmzxOtjqq-/",
-  "https://www.instagram.com/reel/DWhcCFiCdCV/",
-  "https://www.instagram.com/reel/DWcsMifDoSD/",
-  "https://www.instagram.com/reel/DWOumsqjjfV/",
-];
+/* Galeria do Instagram: os 6 posts mais recentes aparecem sozinhos depois que o
+   Behold for conectado (ver atualizar_noticias.py). Até lá, aparece um convite para o Instagram. */
 
 /* Fotos próprias (opcional): envie a foto ao GitHub e escreva o nome aqui. */
 const GALERIA = [
