@@ -48,7 +48,7 @@ const LINHAS = [
 const INTEGRANTES = [
   { nome: "Prof. Dr. Cid Campos", funcao: "Coordenador", categoria: "coordenacao", lattes: "", linkedin: "", foto: "cid-campos.jpg" },
 
-  { nome: "Leticia Monteiro", funcao: "Doutoranda · M.Sc.", destaque: "Desenvolvedora do site", categoria: "doutorado", lattes: "", linkedin: "", foto: "leticia-monteiro.jpg" },
+  { nome: "Leticia Monteiro", funcao: "Doutoranda · M.Sc.", categoria: "doutorado", lattes: "", linkedin: "", foto: "leticia-monteiro.jpg" },
   { nome: "Frantzdy Luc", funcao: "Doutorando · M.Sc.", categoria: "doutorado", lattes: "", linkedin: "", foto: "frantzdy-luc.jpg" },
 
   { nome: "Josy Martins", funcao: "Mestranda", categoria: "mestrado", lattes: "", linkedin: "", foto: "josy-martins.jpg" },

@@ -177,8 +177,9 @@ p { margin: 0 0 1em; }
   padding: 1.4rem; display: flex; flex-direction: column; animation: surgir .35s ease both;
 }
 @keyframes surgir { from { opacity: 0; transform: translateY(6px); } }
+.foto-wrap { position: relative; width: 72px; height: 72px; margin-bottom: 1rem; }
 .pessoa-foto {
-  width: 72px; height: 72px; border-radius: 50%; object-fit: cover; margin-bottom: 1rem;
+  width: 72px; height: 72px; border-radius: 50%; object-fit: cover;
   background: var(--verde-claro); color: var(--verde-medio); display: grid; place-items: center;
   font-family: var(--titulo); font-size: 1.5rem; font-weight: 700;
 }
@@ -355,3 +356,39 @@ a.download:hover { border-color: var(--verde-medio); box-shadow: var(--sombra); 
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
+
+/* ===== Temas de datas comemorativas (temas.js) ===== */
+.faixa-festa {
+  display: flex; align-items: center; justify-content: center; gap: 1rem; padding: .6rem 3rem .6rem 1.25rem;
+  background: var(--verde-medio); color: #fff; font-size: .92rem; font-weight: 500; text-align: center; position: relative;
+}
+.faixa-festa button { position: absolute; right: .8rem; background: none; border: 0; color: inherit; font-size: 1rem; cursor: pointer; opacity: .8; }
+[data-festa="natal"] .faixa-festa { background: #b3262e; }
+[data-festa="anonovo"] .faixa-festa { background: #1d211c; color: #f2c75c; }
+[data-festa="junina"] .faixa-festa { background: #c0571d; }
+[data-festa="patria"] .faixa-festa { background: linear-gradient(90deg, #00873e, #00873e 70%, #f7c600); }
+[data-festa="agronomo"] .faixa-festa { background: var(--ocre); color: #1d211c; }
+[data-festa="pascoa"] .faixa-festa { background: #7b5ea7; }
+
+[data-festa="natal"] .foto-wrap::after {
+  content: ""; position: absolute; top: -22px; left: -12px; width: 56px; height: 48px; pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 56'%3E%3Cpath d='M8 40 C14 22 26 8 44 6 C52 5 58 12 56 22 C55 28 50 30 48 26 C46 20 40 18 34 24 C28 30 26 36 26 42 Z' fill='%23c62828'/%3E%3Cpath d='M8 40 C14 22 26 8 44 6 C40 10 30 20 24 42 Z' fill='%23e53935'/%3E%3Crect x='2' y='38' width='32' height='11' rx='5.5' fill='%23fafafa' transform='rotate(-8 18 43)'/%3E%3Ccircle cx='52' cy='27' r='6' fill='%23fafafa'/%3E%3C/svg%3E") no-repeat center / contain; transform: rotate(-18deg);
+}
+[data-festa="natal"] .capa { background: #0d3321; }
+
+.festa-particulas { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
+.festa-particulas i {
+  position: absolute; top: -12px; width: var(--tam); height: var(--tam); border-radius: 50%;
+  background: rgba(255, 255, 255, .85); animation: festa-cair linear infinite;
+}
+[data-festa="anonovo"] .festa-particulas i { border-radius: 1px; background: #f2c75c; }
+[data-festa="anonovo"] .festa-particulas i:nth-child(3n) { background: #fff; }
+[data-festa="anonovo"] .festa-particulas i:nth-child(4n) { background: #eaaa2a; }
+@keyframes festa-cair { to { transform: translateY(900px) rotate(360deg); } }
+.capa-conteudo, .numeros { z-index: 1; }
+
+[data-festa="junina"] .capa::after {
+  content: ""; position: absolute; top: 0; left: 0; right: 0; height: 46px; pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='46' viewBox='0 0 160 46'%3E%3Cpath d='M0 4 Q80 22 160 4' fill='none' stroke='%23f3efe4' stroke-width='1.5'/%3E%3Cpath d='M10 7 L26 11 L16 34 Z' fill='%23eaaa2a'/%3E%3Cpath d='M42 13 L58 15 L48 40 Z' fill='%23e53935'/%3E%3Cpath d='M74 16 L90 16 L82 42 Z' fill='%23ffffff'/%3E%3Cpath d='M104 15 L120 13 L112 40 Z' fill='%231e88e5'/%3E%3Cpath d='M136 11 L152 7 L146 34 Z' fill='%2366bb6a'/%3E%3C/svg%3E") repeat-x left top / 160px 46px;
+}
+@media (prefers-reduced-motion: reduce) { .festa-particulas { display: none; } }

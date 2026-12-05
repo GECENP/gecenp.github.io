@@ -70,8 +70,8 @@
       .sort((a, b) => ordem.indexOf(a.categoria) - ordem.indexOf(b.categoria));
     $("#pessoas").innerHTML = lista.map((p) => `
       <article class="pessoa">
-        ${p.foto ? `<img class="pessoa-foto" src="${esc(p.foto)}" alt="Foto de ${esc(p.nome)}" loading="lazy">`
-                 : `<div class="pessoa-foto" aria-hidden="true">${esc(iniciais(p.nome))}</div>`}
+        <div class="foto-wrap">${p.foto ? `<img class="pessoa-foto" src="${esc(p.foto)}" alt="Foto de ${esc(p.nome)}" loading="lazy">`
+                 : `<div class="pessoa-foto" aria-hidden="true">${esc(iniciais(p.nome))}</div>`}</div>
         <h3>${esc(p.nome)}</h3>
         <p class="funcao">${esc(p.funcao)}</p>
         ${p.destaque ? `<span class="etiqueta etiqueta-destaque">
