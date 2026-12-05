@@ -131,6 +131,10 @@
       const dentro = `<span class="arquivo-tipo">${esc(m.formato)}</span><span><strong>${esc(m.titulo)}</strong><small>${esc(m.arquivo ? m.descricao : "Em breve")}</small></span>`;
       return m.arquivo ? `<a class="arquivo" href="${esc(m.arquivo)}" download>${dentro}</a>` : `<div class="arquivo indisponivel">${dentro}</div>`;
     }).join("");
+    const metodologias = (typeof METODOLOGIAS !== "undefined" ? METODOLOGIAS : []).map((m) => {
+      const dentro = `<span class="arquivo-tipo">${esc(m.formato)}</span><span><strong>${esc(m.titulo)}</strong><small>${esc(m.arquivo ? m.descricao : "Em breve")}</small></span>`;
+      return m.arquivo ? `<a class="arquivo" href="${esc(m.arquivo)}" download>${dentro}</a>` : `<div class="arquivo indisponivel">${dentro}</div>`;
+    }).join("");
     const videos = VIDEOS.map((v, i) => `
       <button class="video${v.arquivo ? "" : " indisponivel"}" data-video="${i}" ${v.arquivo ? "" : "disabled"}>
         <span class="video-capa"><span class="video-play">▶</span></span>
@@ -145,6 +149,7 @@
 
     $("#conteudo").innerHTML =
       bloco("Modelos do grupo", `<div class="grade-arquivos">${modelos}</div>`, true) +
+      (metodologias ? bloco("Metodologias de análise", `<div class="grade-arquivos">${metodologias}</div>`, true) : "") +
       bloco("Vídeos: equipamentos do laboratório", `<div class="grade-videos">${videos}</div>`, true) +
       bloco("Avisos", avisos) + bloco("Cronograma de atividades", crono) + bloco("Documentos e protocolos", docs);
 

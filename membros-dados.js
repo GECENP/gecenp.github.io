@@ -16,6 +16,15 @@ const MODELOS = [
   { titulo: "Slide padrão do grupo", descricao: "PowerPoint com 31 modelos de slide do GECENP", formato: "PPTX", arquivo: "slide-padrao-gecenp.pptx" }
 ];
 
+/* Metodologias de análise do laboratório (arquivos enviados ao GitHub). */
+const METODOLOGIAS = [
+  { titulo: "Aminoácidos", descricao: "Hidrólise ácida, derivatização AccQ.Fluor e UPLC", formato: "DOCX", arquivo: "Metodologia-Aminoacidos-GECENP.docx" },
+  { titulo: "Triptofano", descricao: "Hidrólise básica, derivatização AccQ.Fluor e UPLC", formato: "DOCX", arquivo: "Metodologia-Triptofano-GECENP.docx" },
+  { titulo: "Flavonoides", descricao: "Extração de isoflavonas e quantificação em UPLC", formato: "DOCX", arquivo: "Metodologia-Flavonoides-GECENP.docx" },
+  { titulo: "Vitaminas", descricao: "Extração ácida e análise em UPLC-PDA", formato: "DOCX", arquivo: "Metodologia-Vitaminas-GECENP.docx" },
+  { titulo: "Enzimas", descricao: "Atividade enzimática antioxidante (SOD e outras)", formato: "DOCX", arquivo: "Metodologia-Enzimas-GECENP.docx" },
+];
+
 /* Vídeos dos equipamentos.
    arquivo: um vídeo enviado ao GitHub (ex. "balanca.mp4")
             OU um link do YouTube (ex. "https://www.youtube.com/watch?v=XXXX") */

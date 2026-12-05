@@ -123,7 +123,7 @@ p { margin: 0 0 1em; }
 .duas-colunas { display: grid; grid-template-columns: 1fr 1fr; gap: 3.5rem; align-items: start; }
 
 /* ===== Linhas de pesquisa ===== */
-.grade-linhas { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
+.grade-linhas { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 1rem; }
 .linha {
   background: var(--cartao); border: 1px solid var(--borda); border-radius: var(--raio);
   padding: 1.4rem; text-align: left; cursor: pointer; font: inherit; color: inherit;

@@ -23,18 +23,21 @@ const GRUPO = {
 
 /* Linhas de pesquisa. icone: folha | gota | grafico | solo */
 const LINHAS = [
-  { titulo: "Nutrição de plantas", icone: "solo",
-    resumo: "Manejo de nutrientes para maior produtividade.",
-    texto: "Estudamos doses, fontes e formas de aplicação de macro e micronutrientes nas culturas do Cerrado, buscando recomendações de adubação mais eficientes." },
-  { titulo: "Fisiologia de plantas", icone: "gota",
-    resumo: "Como as plantas respondem ao ambiente e ao manejo.",
-    texto: "Avaliamos as respostas fisiológicas das culturas à nutrição, ao estresse hídrico e às condições de cultivo, ligando o que acontece na planta ao resultado no campo." },
-  { titulo: "Biofortificação agronômica", icone: "folha",
-    resumo: "Alimentos mais nutritivos a partir do manejo.",
-    texto: "Pesquisamos o enriquecimento de grãos e produtos agrícolas com nutrientes de interesse para a saúde humana e animal, por meio da adubação e de bioprodutos." },
   { titulo: "Agricultura digital", icone: "grafico",
     resumo: "Sensores, dados e tecnologia no campo.",
-    texto: "Usamos sensoriamento remoto, sensores e análise de dados para monitorar o estado nutricional e hídrico das lavouras e apoiar a tomada de decisão." }
+    texto: "Uso de sensoriamento remoto, sensores e análise de dados para monitorar as lavouras e apoiar a tomada de decisão no manejo." },
+  { titulo: "Manejo de solos", icone: "solo",
+    resumo: "Fertilidade e conservação do solo.",
+    texto: "Estudos de correção, fertilidade e manejo do solo, buscando sistemas produtivos e sustentáveis para o Cerrado." },
+  { titulo: "Sistemas de produção agrícola", icone: "producao",
+    resumo: "Manejo integrado das culturas.",
+    texto: "Avaliação de práticas de manejo nas principais culturas da região, como soja, milho e algodão, do plantio à colheita." },
+  { titulo: "Nutrição de plantas", icone: "folha",
+    resumo: "Nutrientes para maior produtividade.",
+    texto: "Doses, fontes e formas de aplicação de macro e micronutrientes, incluindo a biofortificação agronômica de grãos." },
+  { titulo: "Fisiologia de plantas", icone: "gota",
+    resumo: "Respostas da planta ao ambiente e ao manejo.",
+    texto: "Respostas fisiológicas das culturas à nutrição, ao estresse hídrico e às condições de cultivo, ligando a planta ao resultado no campo." }
 ];
 
 /* Integrantes. categoria: coordenacao | doutorado | mestrado | graduacao | egresso

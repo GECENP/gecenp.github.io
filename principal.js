@@ -9,6 +9,7 @@
     folha: '<path d="M5 19c0-8 5-14 15-15-1 10-7 15-15 15zm0 0 7-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
     solo: '<path d="M3 9h18M3 14h18M3 19h18M8 9V4m4 5V6m4 3V3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
     gota: '<path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z" fill="none" stroke="currentColor" stroke-width="1.8"/>',
+    producao: '<path d="M3 20h18M7 20v-4m5 4v-9m5 9v-6M12 11c0-3 2-5.5 5.5-5.5 0 3-2 5.5-5.5 5.5zM12 13.5c0-2.6-1.8-4.5-4.5-4.5 0 2.6 1.8 4.5 4.5 4.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
     grafico: '<path d="M4 20V4m0 16h16M8 16v-4m4 4V8m4 8v-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>'
   };
   const CATEGORIAS = { coordenacao: "Orientador", doutorado: "Doutorandos", mestrado: "Mestrandos", graduacao: "Graduandos", egresso: "Egressos" };
