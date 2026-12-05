@@ -164,20 +164,26 @@
   const anos = [...new Set(PUBLICACOES.map((p) => p.ano))].sort((a, b) => b - a);
   $("#filtroAno").innerHTML = ['<button class="aba ativa" data-ano="todos">Todas</button>']
     .concat(anos.map((a) => `<button class="aba" data-ano="${a}">${a}</button>`)).join("");
-  function mostrarPub(ano) {
-    $("#listaPub").innerHTML = PUBLICACOES.filter((p) => ano === "todos" || String(p.ano) === ano)
-      .sort((a, b) => b.ano - a.ano).map((p) => `
+  const POR_PAGINA = 10;
+  let anoPub = "todos", limitePub = POR_PAGINA;
+  function mostrarPub() {
+    const lista = PUBLICACOES.filter((p) => anoPub === "todos" || String(p.ano) === anoPub).sort((a, b) => b.ano - a.ano);
+    $("#listaPub").innerHTML = lista.slice(0, limitePub).map((p) => `
       <li class="pub">
         <span class="pub-ano">${p.ano}</span>
         <div><h3>${esc(p.titulo)}</h3><p>${esc(p.autores)} · <em>${esc(p.revista)}</em> · ${esc(p.tipo)}</p></div>
         ${p.link ? `<a href="${esc(p.link)}" target="_blank" rel="noopener">Acessar →</a>` : "<span></span>"}
       </li>`).join("");
+    const resto = lista.length - limitePub;
+    $("#maisPub").hidden = resto <= 0;
+    $("#maisPub").textContent = `Ver mais publicações (${resto})`;
   }
   $$("#filtroAno .aba").forEach((b) => b.addEventListener("click", () => {
     $$("#filtroAno .aba").forEach((x) => x.classList.remove("ativa"));
-    b.classList.add("ativa"); mostrarPub(b.dataset.ano);
+    b.classList.add("ativa"); anoPub = b.dataset.ano; limitePub = POR_PAGINA; mostrarPub();
   }));
-  mostrarPub("todos");
+  $("#maisPub").addEventListener("click", () => { limitePub += POR_PAGINA; mostrarPub(); });
+  mostrarPub();
 
   /* ---- Galeria com foto ampliada ---- */
   $("#listaGaleria").innerHTML = GALERIA.map((g) => `
