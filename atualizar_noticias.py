@@ -6,6 +6,7 @@
 Roda sozinho todo dia pelo GitHub (arquivo .github/workflows/noticias.yml).
 Se alguma parte falhar, mantém o que já estava salvo dessa parte."""
 import html
+import unicodedata
 import json
 import re
 import urllib.request
@@ -25,7 +26,16 @@ FONTES_CONFIAVEIS = [
     "estadao.com.br", "portaldbo.com.br", "cepea.esalq.usp.br", "esalq.usp.br",
     "famasul.com.br", "aprosojams.org.br", "campograndenews.com.br", "correiodoestado.com.br",
 ]
-BUSCAS = ["Embrapa", "soja OR milho Mato Grosso do Sul", "agronegócio Embrapa pesquisa"]
+# Só entram notícias que falem de algum destes assuntos (sem acento, minúsculas)
+ASSUNTOS = [
+    "soja", "milho", "algodao", "cana", "trigo", "feijao", "sorgo", "cafe", "canefora", "conilon", "safra", "grao", "graos",
+    "solo", "aduba", "fertiliz", "nutri", "calcario", "gesso", "fosforo", "potassio", "nitrogenio", "boro",
+    "plantio", "semeadura", "colheita", "lavoura", "cultivar", "semente", "praga", "doenca", "ferrugem",
+    "cigarrinha", "fungicida", "herbicida", "irriga", "clima", "chuva", "seca", "cerrado", "agro",
+    "agricult", "pecuar", "pastagem", "produtor", "produtividade", "exporta", "preco", "cotacao",
+    "embrapa pesquisa", "bioinsumo", "biologico", "sustentab", "carbono", "sensoriamento",
+]
+BUSCAS = ["Embrapa soja OR milho OR solo OR safra", "soja OR milho Mato Grosso do Sul", "agronegócio Cerrado produtividade", "Embrapa pesquisa agricultura"]
 MAX_NOTICIAS = 6
 
 # ---------- Instagram (Behold) ----------
@@ -166,6 +176,9 @@ def noticias():
             if fonte and titulo.endswith(" - " + fonte):
                 titulo = titulo[: -len(" - " + fonte)]
             chave = titulo.lower()
+            texto_norm = unicodedata.normalize("NFD", chave).encode("ascii", "ignore").decode()
+            if not any(a in texto_norm for a in ASSUNTOS):
+                continue
             if not titulo or chave in vistos:
                 continue
             vistos.add(chave)
