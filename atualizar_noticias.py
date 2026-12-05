@@ -40,7 +40,7 @@ MAX_NOTICIAS = 6
 
 # ---------- Instagram (Behold) ----------
 # Cole aqui o link do feed JSON criado em behold.so (ex.: "https://feeds.behold.so/AbCdEf123")
-BEHOLD_FEED = ""
+BEHOLD_FEED = "https://feeds.behold.so/3lUaXO4sQsT9Pcda3JdE"
 MAX_POSTS = 6
 
 # ---------- Praças de cotação (Agrolink) ----------
