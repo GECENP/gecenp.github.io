@@ -173,15 +173,30 @@
   $("#maisPub").addEventListener("click", () => { limitePub += POR_PAGINA; mostrarPub(); });
   mostrarPub();
 
+  if ($("#listaInsta")) { try {
   /* ---- Galeria: posts automáticos do Instagram (robô diário) ou links escolhidos ---- */
-  $("#botaoInsta").href = GRUPO.instagram;
+  if ($("#botaoInsta")) $("#botaoInsta").href = GRUPO.instagram;
   const postsManuais = (typeof INSTAGRAM_POSTS !== "undefined" ? INSTAGRAM_POSTS : []).filter(Boolean);
   function embedsManuais() {
     $("#listaInsta").className = "grade-insta";
-    $("#listaInsta").innerHTML = postsManuais.map((url) => `
+    let mostrar = 6;
+    const desenhar = () => {
+    $("#listaInsta").innerHTML = postsManuais.slice(0, mostrar).map((url) => `
       <div class="insta-item"><blockquote class="instagram-media" data-instgrm-permalink="${esc(url)}" data-instgrm-version="14">
         <a href="${esc(url)}" target="_blank" rel="noopener">Ver esta publicação no Instagram</a>
       </blockquote></div>`).join("");
+    if (window.instgrm) window.instgrm.Embeds.process();
+    let mais = $("#maisInsta");
+    if (!mais) {
+      mais = document.createElement("button");
+      mais.id = "maisInsta"; mais.className = "botao-mais";
+      mais.addEventListener("click", () => { mostrar += 6; desenhar(); });
+      $("#listaInsta").after(mais);
+    }
+    mais.hidden = postsManuais.length <= mostrar;
+    mais.textContent = `Ver mais vídeos (${postsManuais.length - mostrar})`;
+    };
+    desenhar();
     if (postsManuais.length) {
       const s = document.createElement("script");
       s.async = true; s.src = "https://www.instagram.com/embed.js";
@@ -210,13 +225,14 @@
     }
     embedsManuais();
   })();
+  } catch (e) { console.error(e); } }
   const fotos = (typeof GALERIA !== "undefined" ? GALERIA : []).filter((g) => g.foto);
-  $("#listaGaleria").innerHTML = fotos.map((g) => `
+  if ($("#listaGaleria")) $("#listaGaleria").innerHTML = fotos.map((g) => `
     <figure class="foto-galeria">
       <img src="${esc(g.foto)}" alt="${esc(g.legenda)}" loading="lazy">
       <figcaption>${esc(g.legenda)}</figcaption>
     </figure>`).join("");
-  $("#listaGaleria").hidden = !fotos.length;
+  if ($("#listaGaleria")) $("#listaGaleria").hidden = !fotos.length;
   $$(".foto-galeria img").forEach((img) => img.addEventListener("click", () => {
     const camada = document.createElement("div");
     camada.className = "ampliada";

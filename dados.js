@@ -70,16 +70,6 @@ const INTEGRANTES = [
   , { nome: "Nome", funcao: "Mestre em Agronomia", categoria: "egresso", lattes: "", linkedin: "", foto: "", hoje: "Onde está hoje" } */
 ];
 
-/* Notícias: data no formato AAAA-MM-DD. foto opcional. */
-const NOTICIAS = [
-  { data: "2026-11-20", titulo: "Dia de campo na Fazenda Escola",
-    texto: "O grupo apresentou os resultados parciais dos experimentos de soja para alunos e produtores da região.", foto: "" },
-  { data: "2026-10-08", titulo: "Trabalhos aprovados em congresso",
-    texto: "Três resumos do grupo foram aceitos para apresentação em congresso nacional.", foto: "" },
-  { data: "2026-08-15", titulo: "Seleção de novos membros",
-    texto: "Abertas as inscrições para alunos de graduação interessados em participar do grupo.", foto: "" }
-];
-
 /* Publicações. tipo: Artigo | Capítulo | Resumo | TCC | Dissertação | Livro. link: DOI ou PDF.
    Lista inicial gerada a partir dos DOIs do Prof. Cid Campos (Crossref), em dez/2026.
    Para adicionar: copie um bloco, cole no topo da lista e troque os dados. */
@@ -262,14 +252,28 @@ const PUBLICACOES = [
     autores: "PRADO, R. D. M.; CAIONE, G.; CAMPOS, C. N. S.", revista: "Applied and Environmental Soil Science", link: "https://doi.org/10.1155/2013/581984" }
 ];
 
-/* Galeria: coloque as fotos junto com os outros arquivos e escreva o nome aqui. */
+/* Galeria do Instagram: cole o link de cada post ou vídeo (Reels) que deve aparecer.
+   Para pegar o link: no Instagram, abra o post > ··· > Copiar link. Os mais novos primeiro. */
+const INSTAGRAM_POSTS = [
+  "https://www.instagram.com/reel/DgOOMJfBWet/",
+  "https://www.instagram.com/reel/Df8AqafsWVqcXH5yW4NaWZXwe9B5E1kz6gufck0/",
+  "https://www.instagram.com/reel/Dfm9QsQsuno/",
+  "https://www.instagram.com/reel/DflAXBJsYpXQWj5Dj-kJ9q8CvxnQ95BN8MnOy00/",
+  "https://www.instagram.com/reel/DfH3AJwRGITDMTB9Cfr1dJD6gQWuANLcJD_aCM0/",
+  "https://www.instagram.com/reel/Dd6pXxnxDBt/",
+  "https://www.instagram.com/reel/Dc1pt1cs1fl/",
+  "https://www.instagram.com/reel/DZ52i1EMoEN/",
+  "https://www.instagram.com/reel/DZYo8NmM1K8/",
+  "https://www.instagram.com/reel/DWpYryBjqP9/",
+  "https://www.instagram.com/reel/DWmzxOtjqq-/",
+  "https://www.instagram.com/reel/DWhcCFiCdCV/",
+  "https://www.instagram.com/reel/DWcsMifDoSD/",
+  "https://www.instagram.com/reel/DWOumsqjjfV/",
+];
+
+/* Fotos próprias (opcional): envie a foto ao GitHub e escreva o nome aqui. */
 const GALERIA = [
-  { foto: "", legenda: "Instalação do experimento" },
-  { foto: "", legenda: "Coleta de plantas" },
-  { foto: "", legenda: "Análises no laboratório" },
-  { foto: "", legenda: "Dia de campo" },
-  { foto: "", legenda: "Colheita das parcelas" },
-  { foto: "", legenda: "Equipe do grupo" }
+  // { foto: "dia-de-campo.jpg", legenda: "Dia de campo" },
 ];
 
 const PERGUNTAS = [
