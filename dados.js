@@ -18,25 +18,23 @@ const GRUPO = {
   whatsapp: "https://wa.me/5567996114511",
   formularioInscricao: "", // cole aqui o link do Google Forms (opcional)
   sobre:
-    "O GECENP (Grupo de Estudos do Cerrado em Nutrição de Plantas) reúne professores, pós-graduandos e alunos de graduação da UFMS em Chapadão do Sul. " +
-    "Conduzimos experimentos de campo na Fazenda Escola e em parceria com produtores da região, " +
-    "sempre com o objetivo de gerar resultados que cheguem à lavoura."
+    "Desenvolvemos pesquisas voltadas à nutrição e fisiologia de plantas, biofortificação agronômica e agricultura digital, integrando experimentação a campo, análises laboratoriais e tecnologias inovadoras. Nosso objetivo é contribuir para uma agricultura mais produtiva, sustentável e eficiente, promovendo a formação de pesquisadores e a geração de conhecimento científico aplicado ao setor agrícola."
 };
 
 /* Linhas de pesquisa. icone: folha | gota | grafico | solo */
 const LINHAS = [
-  { titulo: "Nutrição de plantas", icone: "folha",
-    resumo: "Doses, fontes e épocas de aplicação de nutrientes.",
-    texto: "Estudamos a resposta de culturas como soja, milho e algodão à adubação com macro e micronutrientes, buscando recomendações mais eficientes para os solos do Cerrado." },
-  { titulo: "Fertilidade do solo", icone: "solo",
-    resumo: "Manejo químico e físico do solo.",
-    texto: "Avaliamos calagem, gessagem e sistemas de manejo e seus efeitos na fertilidade e na produtividade ao longo das safras." },
-  { titulo: "Manejo hídrico", icone: "gota",
-    resumo: "Uso da água e resposta ao clima.",
-    texto: "Relacionamos dados climáticos e disponibilidade hídrica com o desempenho das culturas em diferentes épocas de semeadura." },
-  { titulo: "Estatística experimental", icone: "grafico",
-    resumo: "Planejamento e análise de experimentos.",
-    texto: "Apoiamos o grupo no delineamento, na condução e na análise estatística dos experimentos, do campo até a publicação." }
+  { titulo: "Nutrição de plantas", icone: "solo",
+    resumo: "Manejo de nutrientes para maior produtividade.",
+    texto: "Estudamos doses, fontes e formas de aplicação de macro e micronutrientes nas culturas do Cerrado, buscando recomendações de adubação mais eficientes." },
+  { titulo: "Fisiologia de plantas", icone: "gota",
+    resumo: "Como as plantas respondem ao ambiente e ao manejo.",
+    texto: "Avaliamos as respostas fisiológicas das culturas à nutrição, ao estresse hídrico e às condições de cultivo, ligando o que acontece na planta ao resultado no campo." },
+  { titulo: "Biofortificação agronômica", icone: "folha",
+    resumo: "Alimentos mais nutritivos a partir do manejo.",
+    texto: "Pesquisamos o enriquecimento de grãos e produtos agrícolas com nutrientes de interesse para a saúde humana e animal, por meio da adubação e de bioprodutos." },
+  { titulo: "Agricultura digital", icone: "grafico",
+    resumo: "Sensores, dados e tecnologia no campo.",
+    texto: "Usamos sensoriamento remoto, sensores e análise de dados para monitorar o estado nutricional e hídrico das lavouras e apoiar a tomada de decisão." }
 ];
 
 /* Integrantes. categoria: coordenacao | doutorado | mestrado | graduacao | egresso
