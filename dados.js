@@ -13,7 +13,7 @@ const GRUPO = {
   frase: "Pesquisa aplicada ao campo, formando profissionais para a agricultura do Cerrado.",
   instituicao: "Universidade Federal de Mato Grosso do Sul — Câmpus de Chapadão do Sul",
   anoFundacao: 2018,
-  email: "contato@exemplo.com",
+  email: "cid.campos@ufms.br",
   instagram: "https://instagram.com/gecenp.ufms",
   whatsapp: "https://wa.me/5567996114511",
   formularioInscricao: "", // cole aqui o link do Google Forms (opcional)
