@@ -95,18 +95,6 @@
   $("#buscaNome").addEventListener("input", mostrarPessoas);
   mostrarPessoas();
 
-  /* ---- Notícias (mais recentes primeiro) ---- */
-  const fmtData = (d) => new Date(d + "T12:00:00").toLocaleDateString("pt-BR", { day: "2-digit", month: "long", year: "numeric" });
-  $("#listaNoticias").innerHTML = [...NOTICIAS].sort((a, b) => b.data.localeCompare(a.data)).map((n) => `
-    <article class="noticia">
-      ${n.foto ? `<img class="noticia-foto" src="${esc(n.foto)}" alt="" loading="lazy">` : ""}
-      <div class="noticia-corpo">
-        <time datetime="${esc(n.data)}">${fmtData(n.data)}</time>
-        <h3>${esc(n.titulo)}</h3>
-        <p>${esc(n.texto)}</p>
-      </div>
-    </article>`).join("");
-
   /* ---- Agro hoje: lê o arquivo atualizado todo dia pelo GitHub ---- */
   (async () => {
     const fontes = [];
@@ -185,12 +173,50 @@
   $("#maisPub").addEventListener("click", () => { limitePub += POR_PAGINA; mostrarPub(); });
   mostrarPub();
 
-  /* ---- Galeria com foto ampliada ---- */
-  $("#listaGaleria").innerHTML = GALERIA.map((g) => `
+  /* ---- Galeria: posts automáticos do Instagram (robô diário) ou links escolhidos ---- */
+  $("#botaoInsta").href = GRUPO.instagram;
+  const postsManuais = (typeof INSTAGRAM_POSTS !== "undefined" ? INSTAGRAM_POSTS : []).filter(Boolean);
+  function embedsManuais() {
+    $("#listaInsta").className = "grade-insta";
+    $("#listaInsta").innerHTML = postsManuais.map((url) => `
+      <div class="insta-item"><blockquote class="instagram-media" data-instgrm-permalink="${esc(url)}" data-instgrm-version="14">
+        <a href="${esc(url)}" target="_blank" rel="noopener">Ver esta publicação no Instagram</a>
+      </blockquote></div>`).join("");
+    if (postsManuais.length) {
+      const s = document.createElement("script");
+      s.async = true; s.src = "https://www.instagram.com/embed.js";
+      document.body.appendChild(s);
+    }
+  }
+  (async () => {
+    const fontesIg = [];
+    if (GRUPO.repositorio) fontesIg.push(`https://raw.githubusercontent.com/${GRUPO.repositorio}/main/noticias-agro.json`);
+    fontesIg.push("noticias-agro.json");
+    for (const url of fontesIg) {
+      try {
+        const r = await fetch(url + "?ig=" + Date.now(), { cache: "no-store" });
+        if (!r.ok) continue;
+        const posts = (await r.json()).instagram;
+        if (!posts || !posts.length) continue;
+        $("#listaInsta").className = "grade-insta-auto";
+        $("#listaInsta").innerHTML = posts.map((p) => `
+          <a class="insta-post" href="${esc(p.link)}" target="_blank" rel="noopener">
+            <img src="${esc(p.imagem)}" alt="${esc(p.legenda || "Publicação do Instagram do GECENP")}" loading="lazy">
+            ${p.video ? '<span class="insta-video" aria-label="Vídeo">▶</span>' : ""}
+            ${p.legenda ? `<span class="insta-legenda">${esc(p.legenda)}</span>` : ""}
+          </a>`).join("");
+        return;
+      } catch (e) { /* tenta a próxima */ }
+    }
+    embedsManuais();
+  })();
+  const fotos = (typeof GALERIA !== "undefined" ? GALERIA : []).filter((g) => g.foto);
+  $("#listaGaleria").innerHTML = fotos.map((g) => `
     <figure class="foto-galeria">
-      ${g.foto ? `<img src="${esc(g.foto)}" alt="${esc(g.legenda)}" loading="lazy">` : `<div class="foto-vazia">Foto</div>`}
+      <img src="${esc(g.foto)}" alt="${esc(g.legenda)}" loading="lazy">
       <figcaption>${esc(g.legenda)}</figcaption>
     </figure>`).join("");
+  $("#listaGaleria").hidden = !fotos.length;
   $$(".foto-galeria img").forEach((img) => img.addEventListener("click", () => {
     const camada = document.createElement("div");
     camada.className = "ampliada";

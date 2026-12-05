@@ -2,6 +2,7 @@
   1. Destaque da UFMS (notícia mais recente do site da UFMS)
   2. Cotações de soja e milho nas praças de MS (Agrolink)
   3. Notícias do agro, somente de fontes confiáveis
+  4. Últimos posts do Instagram do grupo (via feed JSON do Behold)
 Roda sozinho todo dia pelo GitHub (arquivo .github/workflows/noticias.yml).
 Se alguma parte falhar, mantém o que já estava salvo dessa parte."""
 import html
@@ -26,6 +27,11 @@ FONTES_CONFIAVEIS = [
 ]
 BUSCAS = ["Embrapa", "soja OR milho Mato Grosso do Sul", "agronegócio Embrapa pesquisa"]
 MAX_NOTICIAS = 6
+
+# ---------- Instagram (Behold) ----------
+# Cole aqui o link do feed JSON criado em behold.so (ex.: "https://feeds.behold.so/AbCdEf123")
+BEHOLD_FEED = ""
+MAX_POSTS = 6
 
 # ---------- Praças de cotação (Agrolink) ----------
 PRACAS = [
@@ -169,6 +175,25 @@ def noticias():
     return todas[:MAX_NOTICIAS]
 
 
+# ---------- 4. Instagram ----------
+def instagram():
+    if not BEHOLD_FEED:
+        return None
+    dados = json.loads(baixar(BEHOLD_FEED).decode("utf-8"))
+    posts = dados.get("posts", dados if isinstance(dados, list) else [])
+    saida = []
+    for p in posts[:MAX_POSTS]:
+        tam = p.get("sizes") or {}
+        img = ((tam.get("medium") or {}).get("mediaUrl") or (tam.get("large") or {}).get("mediaUrl")
+               or p.get("thumbnailUrl") or p.get("mediaUrl"))
+        if not img or not p.get("permalink"):
+            continue
+        saida.append({"link": p["permalink"], "imagem": img,
+                      "legenda": (p.get("prunedCaption") or p.get("caption") or "")[:160],
+                      "video": p.get("mediaType") == "VIDEO", "data": p.get("timestamp", "")})
+    return saida
+
+
 def main():
     try:
         with open(ARQUIVO, encoding="utf-8") as f:
@@ -176,7 +201,7 @@ def main():
     except Exception:
         atual = {}
     novo = dict(atual)
-    for chave, funcao in (("ufms", destaque_ufms), ("cotacoes", cotacoes), ("itens", noticias)):
+    for chave, funcao in (("ufms", destaque_ufms), ("cotacoes", cotacoes), ("itens", noticias), ("instagram", instagram)):
         try:
             resultado = funcao()
             if resultado:
