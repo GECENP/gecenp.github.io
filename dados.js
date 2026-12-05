@@ -46,7 +46,7 @@ const LINHAS = [
    destaque: selo opcional no card, ex.: "Desenvolvedor do site"
    hoje: só para egressos — onde a pessoa está agora */
 const INTEGRANTES = [
-  { nome: "Prof. Dr. Cid Campos", funcao: "Coordenador", categoria: "coordenacao", lattes: "", linkedin: "", foto: "cid-campos.jpg" },
+  { nome: "Prof. Dr. Cid Campos", funcao: "Orientador", categoria: "coordenacao", lattes: "", linkedin: "", foto: "cid-campos.jpg" },
 
   { nome: "Leticia Monteiro", funcao: "Doutoranda · M.Sc.", categoria: "doutorado", lattes: "", linkedin: "", foto: "leticia-monteiro.jpg" },
   { nome: "Frantzdy Luc", funcao: "Doutorando · M.Sc.", categoria: "doutorado", lattes: "", linkedin: "", foto: "frantzdy-luc.jpg" },
@@ -54,17 +54,17 @@ const INTEGRANTES = [
   { nome: "Josy Martins", funcao: "Mestranda", categoria: "mestrado", lattes: "", linkedin: "", foto: "josy-martins.jpg" },
   { nome: "Maria Luísa", funcao: "Mestranda", categoria: "mestrado", lattes: "", linkedin: "", foto: "maria-luisa.jpg" },
 
-  { nome: "Geovani Cardoso", funcao: "Graduação · Iniciação científica", categoria: "graduacao", lattes: "", linkedin: "", foto: "geovani-cardoso.jpg" },
-  { nome: "Gilson Neto", funcao: "Graduação · Iniciação científica", categoria: "graduacao", lattes: "", linkedin: "", foto: "gilson-neto.jpg" },
-  { nome: "Gustavo Casalino", funcao: "Graduação · Iniciação científica", categoria: "graduacao", lattes: "", linkedin: "", foto: "gustavo-casalino.jpg" },
+  { nome: "Geovani Cardoso", funcao: "Graduando", categoria: "graduacao", lattes: "", linkedin: "", foto: "geovani-cardoso.jpg" },
+  { nome: "Gilson Neto", funcao: "Graduando", categoria: "graduacao", lattes: "", linkedin: "", foto: "gilson-neto.jpg" },
+  { nome: "Gustavo Casalino", funcao: "Graduando", categoria: "graduacao", lattes: "", linkedin: "", foto: "gustavo-casalino.jpg" },
 
-  { nome: "Dantes Pereira", funcao: "Graduação · Extensão", categoria: "graduacao", lattes: "", linkedin: "", foto: "dantes-pereira.jpg" },
+  { nome: "Dantes Pereira", funcao: "Graduando", categoria: "graduacao", lattes: "", linkedin: "", foto: "dantes-pereira.jpg" },
 
-  { nome: "Mário Sérgio", funcao: "Graduação · Colaborador", categoria: "graduacao", lattes: "", linkedin: "", foto: "mario-sergio.jpg" },
-  { nome: "João Henrique", funcao: "Graduação · Colaborador", categoria: "graduacao", lattes: "", linkedin: "", foto: "joao-henrique.jpg" },
-  { nome: "Thiago Malta", funcao: "Graduação · Colaborador", categoria: "graduacao", lattes: "", linkedin: "", foto: "thiago-malta.jpg" },
-  { nome: "João Parra", funcao: "Graduação · Colaborador", categoria: "graduacao", lattes: "", linkedin: "", foto: "joao-parra.jpg" },
-  { nome: "Gabriel Canzi", funcao: "Graduação · Colaborador", destaque: "Desenvolvedor do site", categoria: "graduacao", lattes: "", linkedin: "", foto: "gabriel-canzi.jpg" }
+  { nome: "Mário Sérgio", funcao: "Graduando", categoria: "graduacao", lattes: "", linkedin: "", foto: "mario-sergio.jpg" },
+  { nome: "João Henrique", funcao: "Graduando", categoria: "graduacao", lattes: "", linkedin: "", foto: "joao-henrique.jpg" },
+  { nome: "Thiago Malta", funcao: "Graduando", categoria: "graduacao", lattes: "", linkedin: "", foto: "thiago-malta.jpg" },
+  { nome: "João Parra", funcao: "Graduando", categoria: "graduacao", lattes: "", linkedin: "", foto: "joao-parra.jpg" },
+  { nome: "Gabriel Canzi", funcao: "Graduando", destaque: "Desenvolvedor do site", categoria: "graduacao", lattes: "", linkedin: "", foto: "gabriel-canzi.jpg" }
 
   /* Exemplo de egresso (tire as barras e asteriscos para usar):
   , { nome: "Nome", funcao: "Mestre em Agronomia", categoria: "egresso", lattes: "", linkedin: "", foto: "", hoje: "Onde está hoje" } */
