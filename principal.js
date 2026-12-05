@@ -112,19 +112,48 @@
     const fontes = [];
     if (GRUPO.repositorio) fontes.push(`https://raw.githubusercontent.com/${GRUPO.repositorio}/main/noticias-agro.json`);
     fontes.push("noticias-agro.json");
+    const diaMes = (d) => new Date(d).toLocaleDateString("pt-BR", { day: "2-digit", month: "short" });
+    const reais = (v) => v == null ? "—" : "R$ " + v.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const variacao = (v) => {
+      if (!v) return "";
+      const n = parseFloat(String(v).replace(",", ".").replace("%", ""));
+      const cls = n > 0 ? "sobe" : n < 0 ? "desce" : "";
+      return ` <small class="${cls}">${n > 0 ? "▲" : n < 0 ? "▼" : ""}${esc(String(v).replace(/^[+-]/, ""))}</small>`;
+    };
     for (const url of fontes) {
       try {
         const r = await fetch(url + "?v=" + Date.now(), { cache: "no-store" });
         if (!r.ok) continue;
-        const dados = await r.json();
-        if (!dados.itens || !dados.itens.length) continue;
-        $("#listaAgro").innerHTML = dados.itens.slice(0, 6).map((n) => `
-          <li><a href="${esc(n.link)}" target="_blank" rel="noopener">
-            <span class="agro-titulo">${esc(n.titulo)}</span>
-            <span class="agro-fonte">${esc(n.fonte)}${n.data ? " · " + new Date(n.data).toLocaleDateString("pt-BR", { day: "2-digit", month: "short" }) : ""}</span>
-          </a></li>`).join("");
-        if (dados.atualizado) $("#agroData").textContent = "Atualizado em " +
-          new Date(dados.atualizado).toLocaleString("pt-BR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
+        const d = await r.json();
+        const temNot = d.itens && d.itens.length, temCot = d.cotacoes && d.cotacoes.pracas && d.cotacoes.pracas.length, temUfms = d.ufms && d.ufms.titulo;
+        if (!temNot && !temCot && !temUfms) continue;
+
+        if (temUfms) {
+          $("#ufmsDestaque").href = d.ufms.link;
+          $("#ufmsTitulo").textContent = d.ufms.titulo;
+          $("#ufmsData").textContent = "Notícia da UFMS" + (d.ufms.data ? " · " + diaMes(d.ufms.data) : "");
+          $("#ufmsDestaque").hidden = false;
+        }
+        if (temCot) {
+          const c = d.cotacoes;
+          $("#cotUnidade").textContent = "(" + (c.unidade || "R$/saca") + ")";
+          $("#cotLinhas").innerHTML = c.pracas.map((l) => `
+            <tr${/chapad/i.test(l.praca) ? ' class="destaque"' : ""}><td>${esc(l.praca)}</td>
+            <td>${reais(l.soja)}${variacao(l.soja_var)}</td><td>${reais(l.milho)}${variacao(l.milho_var)}</td></tr>`).join("");
+          $("#cotFonte").innerHTML = `Fonte: <a href="${esc(c.link)}" target="_blank" rel="noopener">${esc(c.fonte)}</a>${c.data ? " · " + esc(c.data) : ""}. Preços referenciais.`;
+          $("#cotacoes").hidden = false;
+        }
+        if (temNot) {
+          $("#listaAgro").innerHTML = d.itens.slice(0, 6).map((n) => `
+            <li><a href="${esc(n.link)}" target="_blank" rel="noopener">
+              <span class="agro-titulo">${esc(n.titulo)}</span>
+              <span class="agro-fonte">${esc(n.fonte)}${n.data ? " · " + diaMes(n.data) : ""}</span>
+            </a></li>`).join("");
+        } else {
+          $(".agro-sub").hidden = true;
+        }
+        if (d.atualizado) $("#agroData").textContent = "Atualizado em " +
+          new Date(d.atualizado).toLocaleString("pt-BR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
         $("#agroHoje").hidden = false;
         return;
       } catch (e) { /* tenta a próxima fonte */ }

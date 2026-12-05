@@ -15,7 +15,7 @@ const GRUPO = {
   anoFundacao: 2018,
   email: "contato@exemplo.com",
   instagram: "https://instagram.com/gecenp.ufms",
-  whatsapp: "https://wa.me/5567999999999",
+  whatsapp: "https://wa.me/5567996114511",
   formularioInscricao: "", // cole aqui o link do Google Forms (opcional)
   sobre:
     "O GECENP (Grupo de Estudos do Cerrado em Nutrição de Plantas) reúne professores, pós-graduandos e alunos de graduação da UFMS em Chapadão do Sul. " +

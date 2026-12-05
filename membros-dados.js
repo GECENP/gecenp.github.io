@@ -13,8 +13,7 @@ const SENHA_CODIGO = "bdac2f019e6f69761dcd3d4660d12bb04cfc8a35a3834c02b3605f3a05
    arquivo: ex. "modelo-tcc.docx" (deixe "" enquanto não tiver) */
 const MODELOS = [
   { titulo: "Modelo de TCC", descricao: "Word nas normas ABNT – Agronomia UFMS/CPCS", formato: "DOCX", arquivo: "modelo-tcc-gecenp.docx" },
-  { titulo: "Slide padrão do grupo", descricao: "Apresentações e defesas", formato: "PPTX", arquivo: "" },
-  { titulo: "Slide para reunião", descricao: "Resultados parciais", formato: "PPTX", arquivo: "" }
+  { titulo: "Slide padrão do grupo", descricao: "PowerPoint com a identidade do GECENP", formato: "PPTX", arquivo: "slide-padrao-gecenp.pptx" }
 ];
 
 /* Vídeos dos equipamentos.

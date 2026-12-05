@@ -24,6 +24,7 @@
       <a href="#integrantes">Integrantes</a>
       <a href="#noticias">Notícias</a>
       <a href="#publicacoes">Publicações</a>
+      <a href="calculadoras.html">Calculadoras</a>
       <a href="#participar">Participar</a>
       <a href="#contato">Contato</a>
       <a href="area-membros.html" class="menu-membros">Área de membros</a>
@@ -109,11 +110,31 @@
         <div class="agro-topo">
           <div>
             <p class="sobretitulo">Atualizado todo dia</p>
-            <h3 class="titulo-pequeno">Agro hoje: notícias da Embrapa e do setor</h3>
+            <h3 class="titulo-pequeno">Agro hoje</h3>
           </div>
           <span class="agro-data" id="agroData"></span>
         </div>
-        <ul class="lista-agro" id="listaAgro"></ul>
+        <div class="agro-grade">
+          <div class="agro-col">
+            <a class="ufms-destaque" id="ufmsDestaque" target="_blank" rel="noopener" hidden>
+              <span class="ufms-selo">UFMS</span>
+              <span class="ufms-titulo" id="ufmsTitulo"></span>
+              <span class="agro-fonte" id="ufmsData"></span>
+            </a>
+            <div class="cotacoes" id="cotacoes" hidden>
+              <h4>Cotações em MS <span id="cotUnidade"></span></h4>
+              <table>
+                <thead><tr><th>Praça</th><th>Soja</th><th>Milho</th></tr></thead>
+                <tbody id="cotLinhas"></tbody>
+              </table>
+              <p class="agro-fonte" id="cotFonte"></p>
+            </div>
+          </div>
+          <div>
+            <h4 class="agro-sub">Notícias do agro</h4>
+            <ul class="lista-agro" id="listaAgro"></ul>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -140,6 +161,23 @@
         <h2>Galeria</h2>
       </div>
       <div class="grade-galeria" id="listaGaleria"></div>
+    </div>
+  </section>
+
+  <!-- CALCULADORAS -->
+  <section class="secao secao-escura faixa-calc">
+    <div class="container faixa-calc-linha">
+      <div>
+        <p class="sobretitulo">Ferramentas</p>
+        <h2>Calculadoras agronômicas</h2>
+        <p class="nota-clara">Calagem, gessagem, adubação com formulado NPK, semeadura e conversões, direto no celular.</p>
+      </div>
+      <div class="faixa-calc-botoes">
+        <a class="botao" href="calculadoras.html#calagem">Calagem</a>
+        <a class="botao botao-claro" href="calculadoras.html#gessagem">Gessagem</a>
+        <a class="botao botao-claro" href="calculadoras.html#npk">Adubação NPK</a>
+        <a class="botao botao-claro" href="calculadoras.html#semeadura">Semeadura</a>
+      </div>
     </div>
   </section>
 

@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Calculadoras agronômicas — GECENP | UFMS</title>
+  <meta name="description" content="Calculadoras de calagem, gessagem, adubação com formulado NPK, conversões e semeadura. GECENP – UFMS Chapadão do Sul.">
+  <link rel="icon" href="folhas.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="estilo.css">
+  <style>
+    .calc-topo { background: var(--verde); color: #f3efe4; padding: 3.5rem 0 3rem; }
+    .calc-topo .sobretitulo { color: #d9c49a; }
+    .calc-topo h1 { font-size: clamp(2rem, 5vw, 3rem); }
+    .calc-topo p { max-width: 60ch; color: #dfe6da; margin: 0; }
+    .calc-abas { display: flex; gap: .4rem; flex-wrap: wrap; margin: -1.4rem 0 2rem; position: relative; }
+    .calc-abas .aba { box-shadow: var(--sombra); }
+    .calc { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; align-items: start; }
+    .painel-calc { background: var(--cartao); border: 1px solid var(--borda); border-radius: 12px; padding: 1.6rem; }
+    .painel-calc h2 { font-size: 1.5rem; margin-bottom: .3rem; }
+    .painel-calc > p { color: var(--texto-suave); font-size: .92rem; }
+    .campos { display: grid; grid-template-columns: 1fr 1fr; gap: .9rem 1rem; margin-top: 1.2rem; }
+    .campos .inteiro { grid-column: 1 / -1; }
+    .campos label { display: block; font-size: .82rem; font-weight: 600; margin-bottom: .3rem; }
+    .campos .campo { width: 100%; min-width: 0; }
+    .campos small { display: block; color: var(--texto-suave); font-size: .76rem; margin-top: .25rem; }
+    .resultado { background: var(--verde); color: #f3efe4; border-radius: 12px; padding: 1.6rem; position: sticky; top: 84px; }
+    .resultado h3 { font-family: var(--corpo); font-size: .78rem; text-transform: uppercase; letter-spacing: .12em; color: #d9c49a; margin-bottom: .8rem; }
+    .grande { font-family: var(--titulo); font-size: clamp(2.2rem, 5vw, 3rem); line-height: 1; margin-bottom: .2rem; }
+    .grande small { font-family: var(--corpo); font-size: 1rem; color: #c5cfc0; margin-left: .3rem; }
+    .linha-res { display: flex; justify-content: space-between; gap: 1rem; padding: .55rem 0; border-top: 1px solid rgba(243,239,228,.15); font-size: .93rem; }
+    .linha-res span:last-child { font-weight: 600; text-align: right; }
+    .alerta { margin-top: 1rem; padding: .8rem 1rem; border-radius: 8px; background: rgba(234,170,42,.16); color: #f6dfa8; font-size: .86rem; }
+    .alerta.ok { background: rgba(160,220,170,.14); color: #cdebd2; }
+    .formula { margin-top: 1rem; font-size: .8rem; color: #c5cfc0; }
+    .formula code { font-family: ui-monospace, monospace; color: #f3efe4; }
+    .chips { display: flex; flex-wrap: wrap; gap: .35rem; margin-top: .4rem; }
+    .chip { font: inherit; font-size: .78rem; padding: .25rem .6rem; border-radius: 99px; border: 1px solid var(--borda); background: var(--fundo); color: var(--texto); cursor: pointer; }
+    .chip:hover { border-color: var(--verde-medio); }
+    .aviso-calc { margin-top: 2.5rem; font-size: .85rem; color: var(--texto-suave); max-width: 80ch; }
+    .calc-sec[hidden] { display: none !important; }
+    @media (max-width: 860px) { .calc { grid-template-columns: 1fr; } .resultado { position: static; } }
+    @media (max-width: 480px) { .campos { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+
+<header class="topo">
+  <div class="container topo-linha">
+    <a href="index.html" class="marca"><span class="marca-selo">G</span><span class="marca-texto" data-sigla>GECENP</span></a>
+    <nav class="menu" id="menu">
+      <a href="index.html#sobre">Sobre</a>
+      <a href="index.html#integrantes">Integrantes</a>
+      <a href="index.html#noticias">Notícias</a>
+      <a href="calculadoras.html">Calculadoras</a>
+      <a href="index.html#contato">Contato</a>
+      <a href="area-membros.html" class="menu-membros">Área de membros</a>
+    </nav>
+    <div class="topo-acoes">
+      <button class="botao-icone" id="tema" aria-label="Alternar modo escuro">
+        <svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg>
+      </button>
+      <button class="botao-icone menu-abrir" id="menuAbrir" aria-label="Abrir menu">
+        <svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<section class="calc-topo">
+  <div class="container">
+    <p class="sobretitulo">Ferramentas</p>
+    <h1>Calculadoras agronômicas</h1>
+    <p>Contas rápidas para o dia a dia no campo, a partir da análise de solo e da recomendação de adubação.</p>
+  </div>
+</section>
+
+<main class="container" style="padding-bottom:5rem">
+  <div class="calc-abas" id="abasCalc">
+    <button class="aba ativa" data-calc="calagem">Calagem</button>
+    <button class="aba" data-calc="gessagem">Gessagem</button>
+    <button class="aba" data-calc="npk">Adubação NPK</button>
+    <button class="aba" data-calc="semeadura">Semeadura</button>
+    <button class="aba" data-calc="conversoes">Conversões</button>
+  </div>
+
+  <!-- CALAGEM -->
+  <section class="calc-sec" id="calagem">
+    <div class="calc">
+      <div class="painel-calc">
+        <h2>Calagem</h2>
+        <p>Método da saturação por bases. Use os dados da análise de solo da camada de 0–20 cm.</p>
+        <div class="campos">
+          <div><label for="cV1">V atual (%)</label><input class="campo" id="cV1" type="number" step="0.1" value="35"><small>Saturação por bases da análise</small></div>
+          <div><label for="cV2">V desejado (%)</label><input class="campo" id="cV2" type="number" step="1" value="60">
+            <div class="chips"><button class="chip" data-v2="50">50</button><button class="chip" data-v2="60">60</button><button class="chip" data-v2="70">70</button></div></div>
+          <div><label for="cT">CTC a pH 7 — T (cmolc/dm³)</label><input class="campo" id="cT" type="number" step="0.01" value="7.5"><small>Também chamada de CTC potencial</small></div>
+          <div><label for="cPRNT">PRNT do calcário (%)</label><input class="campo" id="cPRNT" type="number" step="1" value="80"></div>
+          <div><label for="cProf">Profundidade de incorporação (cm)</label><input class="campo" id="cProf" type="number" step="1" value="20"></div>
+          <div><label for="cArea">Área (ha)</label><input class="campo" id="cArea" type="number" step="0.1" value="1"></div>
+        </div>
+      </div>
+      <div class="resultado" aria-live="polite">
+        <h3>Necessidade de calcário</h3>
+        <div class="grande" id="rNC">—</div>
+        <div class="linha-res"><span>Total para a área</span><span id="rNCtot">—</span></div>
+        <div class="linha-res"><span>Em sacos de 50 kg por ha</span><span id="rNCsac">—</span></div>
+        <div class="alerta" id="rNCalerta" hidden></div>
+        <p class="formula"><code>NC (t/ha) = (V2 − V1) × T ÷ PRNT × (prof ÷ 20)</code></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- GESSAGEM -->
+  <section class="calc-sec" id="gessagem" hidden>
+    <div class="calc">
+      <div class="painel-calc">
+        <h2>Gessagem</h2>
+        <p>Recomendação para o Cerrado pelo teor de argila. A necessidade de gesso é avaliada pela análise da camada de 20–40 cm.</p>
+        <div class="campos">
+          <div><label for="gArg">Argila (g/kg)</label><input class="campo" id="gArg" type="number" step="1" value="450"><small>Ex.: 450 g/kg = 45%</small></div>
+          <div><label for="gCult">Tipo de cultura</label>
+            <select class="campo" id="gCult"><option value="50">Anual (soja, milho, algodão)</option><option value="75">Perene (café, citros)</option></select></div>
+          <div><label for="gCa">Ca em 20–40 cm (cmolc/dm³)</label><input class="campo" id="gCa" type="number" step="0.01" value="0.4"></div>
+          <div><label for="gM">Saturação por Al (m%) em 20–40 cm</label><input class="campo" id="gM" type="number" step="1" value="25"></div>
+          <div class="inteiro"><label for="gArea">Área (ha)</label><input class="campo" id="gArea" type="number" step="0.1" value="1"></div>
+        </div>
+      </div>
+      <div class="resultado" aria-live="polite">
+        <h3>Necessidade de gesso</h3>
+        <div class="grande" id="rNG">—</div>
+        <div class="linha-res"><span>Total para a área</span><span id="rNGtot">—</span></div>
+        <div class="alerta" id="rNGalerta"></div>
+        <p class="formula"><code>NG (kg/ha) = 50 × argila (%)</code> para culturas anuais e <code>75 × argila (%)</code> para perenes. Indicada quando, em 20–40 cm, Ca ≤ 0,5 cmolc/dm³ ou m &gt; 20%.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- NPK -->
+  <section class="calc-sec" id="npk" hidden>
+    <div class="calc">
+      <div class="painel-calc">
+        <h2>Adubação com formulado</h2>
+        <p>Informe a recomendação em kg/ha e a fórmula do adubo (ex.: 02-20-20, 20-00-20, 04-14-08). A calculadora mostra quanto aplicar e o que cada dose entrega.</p>
+        <div class="campos">
+          <div class="inteiro"><label for="nForm">Fórmula N-P₂O₅-K₂O</label><input class="campo" id="nForm" type="text" value="02-20-20" inputmode="numeric">
+            <div class="chips"><button class="chip" data-f="02-20-20">02-20-20</button><button class="chip" data-f="04-14-08">04-14-08</button><button class="chip" data-f="20-00-20">20-00-20</button><button class="chip" data-f="08-28-16">08-28-16</button><button class="chip" data-f="00-20-20">00-20-20</button></div></div>
+          <div><label for="nN">N recomendado (kg/ha)</label><input class="campo" id="nN" type="number" step="1" value="10"></div>
+          <div><label for="nP">P₂O₅ recomendado (kg/ha)</label><input class="campo" id="nP" type="number" step="1" value="90"></div>
+          <div><label for="nK">K₂O recomendado (kg/ha)</label><input class="campo" id="nK" type="number" step="1" value="80"></div>
+          <div><label for="nBase">Calcular a dose pelo</label>
+            <select class="campo" id="nBase"><option value="P">P₂O₅</option><option value="N">N</option><option value="K">K₂O</option><option value="max">Nutriente que exige mais adubo</option></select></div>
+          <div class="inteiro"><label for="nArea">Área (ha)</label><input class="campo" id="nArea" type="number" step="0.1" value="1"></div>
+        </div>
+      </div>
+      <div class="resultado" aria-live="polite">
+        <h3>Dose do formulado</h3>
+        <div class="grande" id="rDose">—</div>
+        <div class="linha-res"><span>Sacos de 50 kg por ha</span><span id="rSacos">—</span></div>
+        <div class="linha-res"><span>Total para a área</span><span id="rDoseTot">—</span></div>
+        <div id="rEntrega"></div>
+        <div class="alerta" id="rNPKalerta" hidden></div>
+        <p class="formula"><code>Dose (kg/ha) = recomendação × 100 ÷ teor na fórmula (%)</code></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEMEADURA -->
+  <section class="calc-sec" id="semeadura" hidden>
+    <div class="calc">
+      <div class="painel-calc">
+        <h2>Semeadura</h2>
+        <p>Quantas sementes por metro regular na semeadora e quanto de semente comprar.</p>
+        <div class="campos">
+          <div><label for="sPop">População desejada (plantas/ha)</label><input class="campo" id="sPop" type="number" step="1000" value="300000">
+            <div class="chips"><button class="chip" data-pop="300000">Soja 300 mil</button><button class="chip" data-pop="65000">Milho 65 mil</button><button class="chip" data-pop="100000">Algodão 100 mil</button></div></div>
+          <div><label for="sEsp">Espaçamento entre linhas (m)</label><input class="campo" id="sEsp" type="number" step="0.01" value="0.45"></div>
+          <div><label for="sGer">Germinação (%)</label><input class="campo" id="sGer" type="number" step="1" value="85"></div>
+          <div><label for="sSob">Sobrevivência no campo (%)</label><input class="campo" id="sSob" type="number" step="1" value="90"><small>Perdas por pragas, doenças e plantio</small></div>
+          <div><label for="sPMS">Massa de mil sementes (g)</label><input class="campo" id="sPMS" type="number" step="1" value="160"></div>
+          <div><label for="sArea">Área (ha)</label><input class="campo" id="sArea" type="number" step="0.1" value="1"></div>
+        </div>
+      </div>
+      <div class="resultado" aria-live="polite">
+        <h3>Regulagem da semeadora</h3>
+        <div class="grande" id="rSm">—</div>
+        <div class="linha-res"><span>Sementes por hectare</span><span id="rSha">—</span></div>
+        <div class="linha-res"><span>Semente por hectare</span><span id="rKg">—</span></div>
+        <div class="linha-res"><span>Semente para a área</span><span id="rKgTot">—</span></div>
+        <p class="formula"><code>Sementes/m = população × espaçamento ÷ 10.000 ÷ (germinação × sobrevivência)</code></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONVERSÕES -->
+  <section class="calc-sec" id="conversoes" hidden>
+    <div class="calc">
+      <div class="painel-calc">
+        <h2>Conversões</h2>
+        <p>Conversões de elemento para óxido e de teor no solo para kg/ha.</p>
+        <div class="campos">
+          <div class="inteiro"><label for="vTipo">Conversão</label>
+            <select class="campo" id="vTipo">
+              <option value="2.2914|P|P₂O₅">P → P₂O₅</option>
+              <option value="1.2046|K|K₂O">K → K₂O</option>
+              <option value="1.3992|Ca|CaO">Ca → CaO</option>
+              <option value="1.6583|Mg|MgO">Mg → MgO</option>
+              <option value="2.9959|S|SO₄">S → SO₄</option>
+              <option value="4.4268|N|NO₃">N → NO₃</option>
+              <option value="2|mg/dm³ (0–20 cm)|kg/ha">mg/dm³ (0–20 cm) → kg/ha</option>
+              <option value="391|K em cmolc/dm³|K em mg/dm³">K: cmolc/dm³ → mg/dm³</option>
+            </select></div>
+          <div class="inteiro"><label for="vVal">Valor</label><input class="campo" id="vVal" type="number" step="0.01" value="100"></div>
+          <div class="inteiro"><label><input type="checkbox" id="vInv"> Converter ao contrário</label></div>
+        </div>
+      </div>
+      <div class="resultado" aria-live="polite">
+        <h3>Resultado</h3>
+        <div class="grande" id="rConv">—</div>
+        <div class="linha-res"><span>Fator usado</span><span id="rFator">—</span></div>
+      </div>
+    </div>
+  </section>
+
+  <p class="aviso-calc">Os resultados são estimativas para orientação e não substituem a recomendação de um engenheiro agrônomo. Confira sempre os critérios da recomendação regional (por exemplo, Sousa &amp; Lobato, <em>Cerrado: correção do solo e adubação</em>, Embrapa) e o histórico da área.</p>
+</main>
+
+<footer class="rodape">
+  <div class="container rodape-linha">
+    <p>© <span id="ano"></span> <span data-sigla>GECENP</span> · Universidade Federal de Mato Grosso do Sul</p>
+    <a href="index.html" style="color:#d5ddd0">← Voltar ao site</a>
+  </div>
+</footer>
+
+<script src="dados.js"></script>
+<script>
+(function () {
+  const $ = (s) => document.querySelector(s);
+  const n = (id) => { const v = parseFloat(String($(id).value).replace(",", ".")); return isNaN(v) ? 0 : v; };
+  const fmt = (v, casas = 2) => v.toLocaleString("pt-BR", { minimumFractionDigits: casas, maximumFractionDigits: casas });
+
+  /* cabeçalho, tema e menu */
+  document.querySelectorAll("[data-sigla]").forEach((e) => (e.textContent = GRUPO.sigla));
+  if (GRUPO.logo) document.querySelectorAll(".marca-selo").forEach((s) => (s.outerHTML = '<img class="marca-logo" src="' + GRUPO.logo + '" alt="Logo">'));
+  $("#ano").textContent = new Date().getFullYear();
+  const raiz = document.documentElement;
+  try { if (localStorage.getItem("tema") === "escuro") raiz.dataset.tema = "escuro"; } catch (e) {}
+  $("#tema").addEventListener("click", () => {
+    const escuro = raiz.dataset.tema !== "escuro";
+    if (escuro) raiz.dataset.tema = "escuro"; else delete raiz.dataset.tema;
+    try { localStorage.setItem("tema", escuro ? "escuro" : "claro"); } catch (e) {}
+  });
+  $("#menuAbrir").addEventListener("click", () => $("#menu").classList.toggle("aberto"));
+
+  /* abas */
+  function abrir(id) {
+    document.querySelectorAll(".calc-sec").forEach((s) => (s.hidden = s.id !== id));
+    document.querySelectorAll("#abasCalc .aba").forEach((b) => b.classList.toggle("ativa", b.dataset.calc === id));
+    history.replaceState(null, "", "#" + id);
+  }
+  document.querySelectorAll("#abasCalc .aba").forEach((b) => b.addEventListener("click", () => abrir(b.dataset.calc)));
+  if (location.hash && document.getElementById(location.hash.slice(1))) abrir(location.hash.slice(1));
+
+  /* CALAGEM */
+  function calagem() {
+    const V1 = n("#cV1"), V2 = n("#cV2"), T = n("#cT"), PRNT = n("#cPRNT"), prof = n("#cProf"), area = n("#cArea");
+    const al = $("#rNCalerta");
+    if (!PRNT || !T) { $("#rNC").innerHTML = "—"; return; }
+    let nc = (V2 - V1) * T / PRNT * (prof / 20);
+    al.hidden = true;
+    if (nc <= 0) { nc = 0; al.hidden = false; al.className = "alerta ok"; al.textContent = "A saturação por bases já está igual ou acima da desejada. Não há necessidade de calagem."; }
+    $("#rNC").innerHTML = fmt(nc) + "<small>t/ha</small>";
+    $("#rNCtot").textContent = fmt(nc * area) + " t";
+    $("#rNCsac").textContent = fmt(nc * 1000 / 50, 0) + " sacos";
+  }
+
+  /* GESSAGEM */
+  function gessagem() {
+    const argPct = n("#gArg") / 10, fator = n("#gCult"), ca = n("#gCa"), m = n("#gM"), area = n("#gArea");
+    const ng = fator * argPct;
+    $("#rNG").innerHTML = fmt(ng, 0) + "<small>kg/ha</small>";
+    $("#rNGtot").textContent = fmt(ng * area / 1000) + " t";
+    const precisa = ca <= 0.5 || m > 20;
+    const al = $("#rNGalerta");
+    al.className = precisa ? "alerta" : "alerta ok";
+    al.textContent = precisa
+      ? "Gessagem indicada: a camada de 20–40 cm tem " + (ca <= 0.5 ? "Ca baixo (≤ 0,5)" : "") + (ca <= 0.5 && m > 20 ? " e " : "") + (m > 20 ? "saturação por Al acima de 20%" : "") + "."
+      : "Pelos dados de 20–40 cm (Ca > 0,5 e m ≤ 20%), a gessagem não é indicada.";
+  }
+
+  /* NPK */
+  function formula() {
+    const partes = $("#nForm").value.split(/[^0-9.,]+/).filter(Boolean).map((x) => parseFloat(x.replace(",", ".")));
+    return partes.length === 3 ? { N: partes[0], P: partes[1], K: partes[2] } : null;
+  }
+  function npk() {
+    const f = formula(), rec = { N: n("#nN"), P: n("#nP"), K: n("#nK") }, area = n("#nArea");
+    const al = $("#rNPKalerta"), nomes = { N: "N", P: "P₂O₅", K: "K₂O" };
+    al.hidden = true;
+    if (!f) { $("#rDose").innerHTML = "—"; al.hidden = false; al.textContent = "Escreva a fórmula com três números, por exemplo 02-20-20."; $("#rEntrega").innerHTML = ""; return; }
+    let base = $("#nBase").value;
+    if (base === "max") {
+      base = ["N", "P", "K"].filter((k) => f[k] > 0 && rec[k] > 0).sort((a, b) => rec[b] / f[b] - rec[a] / f[a])[0] || "P";
+    }
+    if (!f[base]) { $("#rDose").innerHTML = "—"; al.hidden = false; al.textContent = "A fórmula não tem " + nomes[base] + ". Escolha outro nutriente para calcular a dose."; $("#rEntrega").innerHTML = ""; return; }
+    const dose = rec[base] * 100 / f[base];
+    $("#rDose").innerHTML = fmt(dose, 0) + "<small>kg/ha</small>";
+    $("#rSacos").textContent = fmt(dose / 50, 1) + " sacos";
+    $("#rDoseTot").textContent = area >= 1 && dose * area >= 1000 ? fmt(dose * area / 1000) + " t" : fmt(dose * area, 0) + " kg";
+    const faltas = [];
+    $("#rEntrega").innerHTML = ["N", "P", "K"].map((k) => {
+      const entregue = dose * f[k] / 100, dif = entregue - rec[k];
+      if (dif < -0.5) faltas.push(`${fmt(-dif, 0)} kg/ha de ${nomes[k]}`);
+      const txt = Math.abs(dif) < 0.5 ? "ok" : (dif > 0 ? "+" + fmt(dif, 0) : "falta " + fmt(-dif, 0));
+      return `<div class="linha-res"><span>${nomes[k]} fornecido</span><span>${fmt(entregue, 0)} kg/ha <small style="opacity:.7">(${txt})</small></span></div>`;
+    }).join("");
+    if (faltas.length) { al.hidden = false; al.textContent = "Para completar a recomendação, complemente com " + faltas.join(" e ") + " (por exemplo, ureia para N ou KCl para K₂O)."; }
+  }
+
+  /* SEMEADURA */
+  function semeadura() {
+    const pop = n("#sPop"), esp = n("#sEsp"), ger = n("#sGer") / 100, sob = n("#sSob") / 100, pms = n("#sPMS"), area = n("#sArea");
+    if (!ger || !sob) return;
+    const porM = pop * esp / 10000 / (ger * sob);
+    const porHa = pop / (ger * sob);
+    const kgHa = porHa * pms / 1e6;
+    $("#rSm").innerHTML = fmt(porM, 1) + "<small>sementes/m</small>";
+    $("#rSha").textContent = fmt(porHa, 0);
+    $("#rKg").textContent = fmt(kgHa, 1) + " kg";
+    $("#rKgTot").textContent = fmt(kgHa * area, 1) + " kg";
+  }
+
+  /* CONVERSÕES */
+  function conversao() {
+    const [fator, de, para] = $("#vTipo").value.split("|"), f = parseFloat(fator), inv = $("#vInv").checked, v = n("#vVal");
+    const r = inv ? v / f : v * f;
+    $("#rConv").innerHTML = fmt(r, 2) + `<small>${inv ? de : para}</small>`;
+    $("#rFator").textContent = (inv ? "÷ " : "× ") + fmt(f, 4).replace(/,?0+$/, "");
+  }
+
+  const todas = () => { calagem(); gessagem(); npk(); semeadura(); conversao(); };
+  document.querySelectorAll("input, select").forEach((el) => el.addEventListener("input", todas));
+  document.querySelectorAll("[data-v2]").forEach((b) => b.addEventListener("click", () => { $("#cV2").value = b.dataset.v2; todas(); }));
+  document.querySelectorAll("[data-f]").forEach((b) => b.addEventListener("click", () => { $("#nForm").value = b.dataset.f; todas(); }));
+  document.querySelectorAll("[data-pop]").forEach((b) => b.addEventListener("click", () => { $("#sPop").value = b.dataset.pop; todas(); }));
+  todas();
+})();
+</script>
+</body>
+</html>
