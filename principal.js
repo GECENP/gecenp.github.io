@@ -12,7 +12,7 @@
     grafico: '<path d="M4 20V4m0 16h16M8 16v-4m4 4V8m4 8v-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>'
   };
   const CATEGORIAS = { coordenacao: "Orientador", doutorado: "Doutorandos", mestrado: "Mestrandos", graduacao: "Graduandos", egresso: "Egressos" };
-  const iniciais = (nome) => nome.replace(/^(Prof\.?|Profa\.?|Dr\.?|Dra\.?)\s+/gi, "").replace(/^(Dr\.?|Dra\.?)\s+/i, "")
+  const iniciais = (nome) => nome.split(" ").filter((w) => !/\.|ª/.test(w)).join(" ")
     .split(" ").filter(Boolean).slice(0, 2).map((p) => p[0]).join("").toUpperCase();
 
   /* ---- Textos do grupo ---- */

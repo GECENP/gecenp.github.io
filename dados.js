@@ -48,11 +48,11 @@ const LINHAS = [
 const INTEGRANTES = [
   { nome: "Prof. Dr. Cid Campos", funcao: "Orientador", categoria: "coordenacao", lattes: "", linkedin: "", foto: "cid-campos.jpg" },
 
-  { nome: "Leticia Monteiro", funcao: "Doutoranda · M.Sc.", categoria: "doutorado", lattes: "", linkedin: "", foto: "leticia-monteiro.jpg" },
-  { nome: "Frantzdy Luc", funcao: "Doutorando · M.Sc.", categoria: "doutorado", lattes: "", linkedin: "", foto: "frantzdy-luc.jpg" },
+  { nome: "M.Sc. Leticia Monteiro", funcao: "Doutoranda", categoria: "doutorado", lattes: "", linkedin: "", foto: "leticia-monteiro.jpg" },
+  { nome: "M.Sc. Frantzdy Luc", funcao: "Doutorando", categoria: "doutorado", lattes: "", linkedin: "", foto: "frantzdy-luc.jpg" },
 
-  { nome: "Josy Martins", funcao: "Mestranda", categoria: "mestrado", lattes: "", linkedin: "", foto: "josy-martins.jpg" },
-  { nome: "Maria Luísa", funcao: "Mestranda", categoria: "mestrado", lattes: "", linkedin: "", foto: "maria-luisa.jpg" },
+  { nome: "Eng.ª Agr.ª Josy Martins", funcao: "Mestranda", categoria: "mestrado", lattes: "", linkedin: "", foto: "josy-martins.jpg" },
+  { nome: "Eng.ª Agr.ª Maria Luísa", funcao: "Mestranda", categoria: "mestrado", lattes: "", linkedin: "", foto: "maria-luisa.jpg" },
 
   { nome: "Geovani Cardoso", funcao: "Graduando", categoria: "graduacao", lattes: "", linkedin: "", foto: "geovani-cardoso.jpg" },
   { nome: "Gilson Neto", funcao: "Graduando", categoria: "graduacao", lattes: "", linkedin: "", foto: "gilson-neto.jpg" },
