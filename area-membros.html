@@ -110,6 +110,7 @@
 
 <script src="dados.js"></script>
 <script src="membros-dados.js"></script>
+<script src="planilha.js"></script>
 <script>
 (function () {
   const $ = (s) => document.querySelector(s);
@@ -123,17 +124,19 @@
     return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("");
   }
 
+  const baixar = (url) => /^https?:/.test(url) ? 'target="_blank" rel="noopener"' : "download";
+  const driveVideo = (url) => { const m = String(url).match(/drive\.google\.com\/(?:file\/d\/|open\?id=)([\w-]{20,})/); return m && m[1]; };
   const youtube = (url) => { const m = String(url).match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/); return m && m[1]; };
 
   function montar() {
     const bloco = (titulo, html, largo) => `<section class="bloco${largo ? " largo" : ""}"><h2>${titulo}</h2>${html}</section>`;
     const modelos = MODELOS.map((m) => {
       const dentro = `<span class="arquivo-tipo">${esc(m.formato)}</span><span><strong>${esc(m.titulo)}</strong><small>${esc(m.arquivo ? m.descricao : "Em breve")}</small></span>`;
-      return m.arquivo ? `<a class="arquivo" href="${esc(m.arquivo)}" download>${dentro}</a>` : `<div class="arquivo indisponivel">${dentro}</div>`;
+      return m.arquivo ? `<a class="arquivo" href="${esc(m.arquivo)}" ${baixar(m.arquivo)}>${dentro}</a>` : `<div class="arquivo indisponivel">${dentro}</div>`;
     }).join("");
     const metodologias = (typeof METODOLOGIAS !== "undefined" ? METODOLOGIAS : []).map((m) => {
       const dentro = `<span class="arquivo-tipo">${esc(m.formato)}</span><span><strong>${esc(m.titulo)}</strong><small>${esc(m.arquivo ? m.descricao : "Em breve")}</small></span>`;
-      return m.arquivo ? `<a class="arquivo" href="${esc(m.arquivo)}" download>${dentro}</a>` : `<div class="arquivo indisponivel">${dentro}</div>`;
+      return m.arquivo ? `<a class="arquivo" href="${esc(m.arquivo)}" ${baixar(m.arquivo)}>${dentro}</a>` : `<div class="arquivo indisponivel">${dentro}</div>`;
     }).join("");
     const videos = VIDEOS.map((v, i) => `
       <button class="video${v.arquivo ? "" : " indisponivel"}" data-video="${i}" ${v.arquivo ? "" : "disabled"}>
@@ -154,15 +157,31 @@
       bloco("Avisos", avisos) + bloco("Cronograma de atividades", crono) + bloco("Documentos e protocolos", docs);
 
     document.querySelectorAll("[data-video]").forEach((b) => b.addEventListener("click", () => {
-      const v = VIDEOS[b.dataset.video], id = youtube(v.arquivo);
+      const v = VIDEOS[b.dataset.video], id = youtube(v.arquivo), drive = driveVideo(v.arquivo);
       $("#playerVideo").innerHTML = id
         ? `<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1" allow="autoplay; fullscreen" allowfullscreen title="${esc(v.titulo)}"></iframe>`
+        : drive ? `<iframe src="https://drive.google.com/file/d/${drive}/preview" allow="autoplay; fullscreen" allowfullscreen title="${esc(v.titulo)}"></iframe>`
         : `<video src="${esc(v.arquivo)}" controls autoplay playsinline></video>`;
       $("#modalVideo").hidden = false;
     }));
   }
 
-  function mostrarPainel() { montar(); $("#telaEntrada").hidden = true; $("#telaPainel").hidden = false; }
+  /* Conteúdo da planilha do grupo (se houver) substitui o do membros-dados.js */
+  const trocar = (lista, novos) => { if (novos && novos.length) lista.splice(0, lista.length, ...novos); };
+  const comTexto = (l) => Object.values(l).some(Boolean);
+  let painelAberto = false;
+  Promise.all([
+    Planilha.aba("Metodologias", { titulo: "titulo", descricao: "descri", formato: "formato", arquivo: "arquivo" }).then((l) => l &&
+      trocar(METODOLOGIAS, l.filter((m) => m.titulo).map((m) => ({ ...m, formato: (m.formato || "DOC").toUpperCase() })))),
+    Planilha.aba("Videos", { titulo: "equipamento", descricao: "descri", arquivo: "video" }).then((l) => l &&
+      trocar(VIDEOS, l.filter((v) => v.titulo))),
+    Planilha.aba("Avisos", { data: "data", texto: "aviso" }).then((l) => l && trocar(AVISOS, l.filter((a) => a.texto))),
+    Planilha.aba("Cronograma", { data: "data", atividade: "atividade", responsavel: "responsavel" }).then((l) => l &&
+      trocar(CRONOGRAMA, l.filter(comTexto))),
+    Planilha.aba("Documentos", { titulo: "documento", link: "link" }).then((l) => l && trocar(DOCUMENTOS, l.filter((d) => d.titulo))),
+  ]).then(() => { if (painelAberto) montar(); });
+
+  function mostrarPainel() { painelAberto = true; montar(); $("#telaEntrada").hidden = true; $("#telaPainel").hidden = false; }
   try { if (sessionStorage.getItem("membro") === SENHA_CODIGO) mostrarPainel(); } catch (e) {}
 
   $("#formSenha").addEventListener("submit", async (e) => {

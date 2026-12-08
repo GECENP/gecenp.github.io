@@ -102,9 +102,15 @@
   <section class="secao" id="noticias">
     <div class="container">
       <div class="cabecalho-secao">
-        <p class="sobretitulo">Atualizado todo dia</p>
+        <p class="sobretitulo">Fique por dentro</p>
         <h2>Notícias</h2>
-        <p class="texto-largo">Destaque da UFMS, cotações da região e as principais notícias do agro, de fontes confiáveis.</p>
+        <p class="texto-largo">Novidades do grupo, destaque da UFMS, cotações da região e as principais notícias do agro.</p>
+      </div>
+
+      <div class="mural" id="mural" hidden>
+        <h3 class="titulo-pequeno">Mural do grupo</h3>
+        <div class="grade-noticias" id="listaNoticias"></div>
+        <button class="botao-mais" id="maisNoticias" hidden>Ver mais notícias do grupo</button>
       </div>
 
       <div class="agro-hoje" id="agroHoje" hidden>
@@ -237,6 +243,7 @@
 <button class="voltar-topo" id="voltarTopo" aria-label="Voltar ao topo">↑</button>
 
 <script src="dados.js"></script>
+<script src="planilha.js"></script>
 <script src="principal.js"></script>
 </body>
 </html>

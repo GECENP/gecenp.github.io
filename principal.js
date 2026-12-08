@@ -57,18 +57,17 @@
     b.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); alternar(); } });
   });
 
-  /* ---- Integrantes com filtro e busca ---- */
+  /* ---- Integrantes com filtro e busca (planilha, aba "Integrantes", ou dados.js) ---- */
   let categoria = "todos";
   const ordem = Object.keys(CATEGORIAS);
-  const presentes = ordem.filter((c) => INTEGRANTES.some((p) => p.categoria === c));
-  $("#filtroCategoria").innerHTML = '<button class="aba ativa" data-cat="todos">Todos</button>' +
-    presentes.map((c) => `<button class="aba" data-cat="${c}">${CATEGORIAS[c]}</button>`).join("");
   function mostrarPessoas() {
-    const termo = $("#buscaNome").value.trim().toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+    const termo = Planilha.semAcento($("#buscaNome").value);
     const lista = INTEGRANTES
       .filter((p) => categoria === "todos" || p.categoria === categoria)
-      .filter((p) => p.nome.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").includes(termo))
-      .sort((a, b) => ordem.indexOf(a.categoria) - ordem.indexOf(b.categoria));
+      .filter((p) => Planilha.semAcento(p.nome).includes(termo))
+      .map((p, i) => [p, i])
+      .sort((a, b) => ordem.indexOf(a[0].categoria) - ordem.indexOf(b[0].categoria) || a[1] - b[1])
+      .map((x) => x[0]);
     $("#pessoas").innerHTML = lista.map((p) => `
       <article class="pessoa">
         <div class="foto-wrap">${p.foto ? `<img class="pessoa-foto" src="${esc(p.foto)}" alt="Foto de ${esc(p.nome)}" loading="lazy">`
@@ -89,12 +88,66 @@
       </article>`).join("");
     $("#semPessoas").hidden = lista.length > 0;
   }
-  $$("#filtroCategoria .aba").forEach((b) => b.addEventListener("click", () => {
-    $$("#filtroCategoria .aba").forEach((x) => x.classList.remove("ativa"));
-    b.classList.add("ativa"); categoria = b.dataset.cat; mostrarPessoas();
-  }));
+  function montarFiltros() {
+    const presentes = ordem.filter((c) => INTEGRANTES.some((p) => p.categoria === c));
+    if (!presentes.includes(categoria)) categoria = "todos";
+    $("#filtroCategoria").innerHTML = `<button class="aba${categoria === "todos" ? " ativa" : ""}" data-cat="todos">Todos</button>` +
+      presentes.map((c) => `<button class="aba${categoria === c ? " ativa" : ""}" data-cat="${c}">${CATEGORIAS[c]}</button>`).join("");
+    $$("#filtroCategoria .aba").forEach((b) => b.addEventListener("click", () => {
+      $$("#filtroCategoria .aba").forEach((x) => x.classList.remove("ativa"));
+      b.classList.add("ativa"); categoria = b.dataset.cat; mostrarPessoas();
+    }));
+  }
   $("#buscaNome").addEventListener("input", mostrarPessoas);
-  mostrarPessoas();
+  montarFiltros(); mostrarPessoas();
+
+  const qualCategoria = (t) => {
+    t = Planilha.semAcento(t);
+    if (/^(orient|coord|prof)/.test(t)) return "coordenacao";
+    if (t.startsWith("dout")) return "doutorado";
+    if (t.startsWith("mest")) return "mestrado";
+    if (t.startsWith("egres")) return "egresso";
+    return "graduacao";
+  };
+  (async () => {
+    const linhas = await Planilha.aba("Integrantes", { nome: "nome", funcao: "funcao", categoria: "categoria",
+      lattes: "lattes", linkedin: "linkedin", foto: "foto", destaque: "destaque", hoje: "onde", mostrar: "mostrar" });
+    if (!linhas) return;
+    const pessoas = linhas.filter((l) => l.nome && Planilha.sim(l.mostrar)).map((l) => ({
+      nome: l.nome, funcao: l.funcao, categoria: qualCategoria(l.categoria), lattes: l.lattes, linkedin: l.linkedin,
+      foto: Planilha.foto(l.foto), destaque: l.destaque, hoje: l.hoje }));
+    if (!pessoas.length) return;
+    INTEGRANTES.splice(0, INTEGRANTES.length, ...pessoas);
+    montarFiltros(); mostrarPessoas(); atualizarContador();
+  })();
+
+  /* ---- Mural do grupo: aba "Mural" da planilha ---- */
+  (async () => {
+    if (!$("#mural")) return;
+    const linhas = await Planilha.aba("Mural", { data: "data", titulo: "titulo", texto: "texto", foto: "foto", link: "link", publicar: "publicar" });
+    if (!linhas) return;
+    const noticias = linhas.filter((n) => n.titulo && Planilha.sim(n.publicar))
+      .map((n) => ({ ...n, data: Planilha.data(n.data), foto: Planilha.foto(n.foto) }))
+      .sort((a, b) => (b.data || 0) - (a.data || 0));
+    if (!noticias.length) return;
+    let limite = 3;
+    const desenhar = () => {
+      $("#listaNoticias").innerHTML = noticias.slice(0, limite).map((n) => `
+        <article class="noticia">
+          ${n.foto ? `<img class="noticia-foto" src="${esc(n.foto)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : ""}
+          <div class="noticia-corpo">
+            ${n.data ? `<time>${n.data.toLocaleDateString("pt-BR", { day: "2-digit", month: "long", year: "numeric" })}</time>` : ""}
+            <h3>${esc(n.titulo)}</h3>
+            <p>${esc(n.texto)}</p>
+            ${n.link ? `<a class="noticia-link" href="${esc(n.link)}" target="_blank" rel="noopener">Saiba mais →</a>` : ""}
+          </div>
+        </article>`).join("");
+      $("#maisNoticias").hidden = noticias.length <= limite;
+    };
+    $("#maisNoticias").addEventListener("click", () => { limite += 3; desenhar(); });
+    desenhar();
+    $("#mural").hidden = false;
+  })();
 
   /* ---- Agro hoje: lê o arquivo atualizado todo dia pelo GitHub ---- */
   (async () => {
@@ -232,7 +285,11 @@
     `<details><summary>${esc(q.p)}</summary><p>${esc(q.r)}</p></details>`).join("");
 
   /* ---- Contadores animados ---- */
-  const totais = {
+  function atualizarContador() {
+    totais.membros = INTEGRANTES.filter((p) => p.categoria !== "egresso").length;
+    if (contou) $("[data-contar=membros]").textContent = totais.membros;
+  }
+  var totais = {
     membros: INTEGRANTES.filter((p) => p.categoria !== "egresso").length,
     linhas: LINHAS.length,
     publicacoes: PUBLICACOES.length,
@@ -247,8 +304,9 @@
     };
     requestAnimationFrame(passo);
   };
+  let contou = false;
   const obs = new IntersectionObserver((entradas) => entradas.forEach((e) => {
-    if (e.isIntersecting) { $$("[data-contar]").forEach(contar); obs.disconnect(); }
+    if (e.isIntersecting) { contou = true; $$("[data-contar]").forEach(contar); obs.disconnect(); }
   }), { threshold: 0.4 });
   obs.observe($("#numeros"));
 
