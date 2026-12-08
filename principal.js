@@ -121,6 +121,15 @@
     montarFiltros(); mostrarPessoas(); atualizarContador();
   })();
 
+  /* ---- Histórico de chuva: arquivo anual do INMET ---- */
+  if ($("#anoChuva")) {
+    const atual = new Date().getFullYear();
+    for (let a = atual; a >= 2007; a--) $("#anoChuva").insertAdjacentHTML("beforeend", `<option value="${a}">${a}${a === atual ? " (até agora)" : ""}</option>`);
+    $("#anoChuva").value = String(atual - 1);
+    const link = () => ($("#baixarAno").href = `https://portal.inmet.gov.br/uploads/dadoshistoricos/${$("#anoChuva").value}.zip`);
+    $("#anoChuva").addEventListener("change", link); link();
+  }
+
   /* ---- Mural do grupo: aba "Mural" da planilha ---- */
   (async () => {
     if (!$("#mural")) return;

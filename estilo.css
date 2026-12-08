@@ -221,6 +221,17 @@ p { margin: 0 0 1em; }
 
 /* ===== Agro hoje ===== */
 .chuva-bloco { margin-top: 1rem; }
+.chuva-historico { margin-top: .6rem; border: 1px solid var(--borda); border-radius: 10px; padding: .1rem .9rem; }
+.chuva-historico summary { cursor: pointer; padding: .6rem 0; font-weight: 600; font-size: .9rem; color: var(--verde-medio); }
+[data-tema="escuro"] .chuva-historico summary { color: var(--ocre); }
+.hist-corpo { padding-bottom: .7rem; font-size: .86rem; line-height: 1.5; }
+.hist-corpo p { margin: .45rem 0; }
+.hist-corpo a { color: var(--verde-medio); font-weight: 600; }
+[data-tema="escuro"] .hist-corpo a { color: var(--ocre); }
+.hist-linha { display: flex; gap: .5rem; margin: .5rem 0 .8rem; }
+.hist-linha select { flex: 1; padding: .45rem .6rem; border: 1px solid var(--borda); border-radius: 6px; font: inherit; background: var(--fundo); color: var(--texto); }
+.hist-corpo a.hist-botao { background: #1d4e6b; color: #f3efe4; padding: .45rem .9rem; border-radius: 6px; text-decoration: none; white-space: nowrap; }
+.hist-nota { color: var(--texto-suave); font-size: .78rem; }
 .chuva-regiao { margin: .5rem 0 0; font-size: .82rem; color: var(--texto-suave); }
 .chuva-regiao a { color: var(--verde-medio); font-weight: 600; }
 [data-tema="escuro"] .chuva-regiao a { color: var(--ocre); }
