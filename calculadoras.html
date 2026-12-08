@@ -40,6 +40,18 @@
     .chips { display: flex; flex-wrap: wrap; gap: .35rem; margin-top: .4rem; }
     .chip { font: inherit; font-size: .78rem; padding: .25rem .6rem; border-radius: 99px; border: 1px solid var(--borda); background: var(--fundo); color: var(--texto); cursor: pointer; }
     .chip:hover { border-color: var(--verde-medio); }
+    .campos > div { position: relative; }
+    .campos .rotulo-liga { padding-right: 8.2rem; min-height: 1.1rem; }
+    .campos label.liga { position: absolute; top: -.1rem; right: 0; margin: 0; font-weight: 500; display: inline-flex; align-items: center; gap: .35rem; cursor: pointer; font-size: .72rem; color: var(--texto-suave); }
+    .liga input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+    .liga-trilho { width: 30px; height: 17px; border-radius: 99px; background: var(--borda); position: relative; transition: background .2s; flex: none; }
+    .liga-trilho::after { content: ""; position: absolute; top: 2px; left: 2px; width: 13px; height: 13px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.25); transition: transform .2s; }
+    .liga input:checked + .liga-trilho { background: var(--verde-medio); }
+    .liga input:checked + .liga-trilho::after { transform: translateX(13px); }
+    .liga input:focus-visible + .liga-trilho { outline: 2px solid var(--verde-medio); outline-offset: 2px; }
+    .desligado .campo { opacity: .45; }
+    .chip.ativo { background: var(--verde); border-color: var(--verde); color: #f3efe4; }
+    #pMetodos .chip { font-size: .86rem; padding: .45rem .9rem; }
     .aviso-calc { margin-top: 2.5rem; font-size: .85rem; color: var(--texto-suave); max-width: 80ch; }
     .calc-sec[hidden] { display: none !important; }
     @media (max-width: 860px) { .calc { grid-template-columns: 1fr; } .resultado { position: static; } }
@@ -84,10 +96,13 @@
     <button class="aba" data-calc="gessagem">Gessagem</button>
     <button class="aba" data-calc="npk">Adubação NPK</button>
     <button class="aba" data-calc="semeadura">Semeadura</button>
+    <button class="aba" data-calc="estande">Estande</button>
+    <button class="aba" data-calc="simples">Adubo simples</button>
     <button class="aba" data-calc="produtividade">Produtividade</button>
     <button class="aba" data-calc="colheita">Umidade e impureza</button>
     <button class="aba" data-calc="perdas">Perdas na colheita</button>
     <button class="aba" data-calc="pulverizacao">Pulverização</button>
+    <button class="aba" data-calc="maquina">Rendimento de máquina</button>
     <button class="aba" data-calc="custos">Custo e lucro</button>
     <button class="aba" data-calc="conversoes">Conversões</button>
   </div>
@@ -103,8 +118,8 @@
           <div><label for="cV2">V desejado (%)</label><input class="campo" id="cV2" type="number" step="1" value="60">
             <div class="chips"><button class="chip" data-v2="50">50</button><button class="chip" data-v2="60">60</button><button class="chip" data-v2="70">70</button></div></div>
           <div><label for="cT">CTC a pH 7 — T (cmolc/dm³)</label><input class="campo" id="cT" type="number" step="0.01" value="7.5"><small>Também chamada de CTC potencial</small></div>
-          <div><label for="cPRNT">PRNT do calcário (%)</label><input class="campo" id="cPRNT" type="number" step="1" value="80"></div>
-          <div><label for="cProf">Profundidade de incorporação (cm)</label><input class="campo" id="cProf" type="number" step="1" value="20"></div>
+          <div><label for="cPRNT">PRNT do calcário (%)</label><input class="campo" id="cPRNT" data-neutro="100" type="number" step="1" value="80"></div>
+          <div><label for="cProf">Profundidade de incorporação (cm)</label><input class="campo" id="cProf" data-neutro="20" type="number" step="1" value="20"></div>
           <div><label for="cArea">Área (ha)</label><input class="campo" id="cArea" type="number" step="0.1" value="1"></div>
         </div>
       </div>
@@ -183,8 +198,8 @@
           <div><label for="sPop">População desejada (plantas/ha)</label><input class="campo" id="sPop" type="number" step="1000" value="300000">
             <div class="chips"><button class="chip" data-pop="300000">Soja 300 mil</button><button class="chip" data-pop="65000">Milho 65 mil</button><button class="chip" data-pop="100000">Algodão 100 mil</button></div></div>
           <div><label for="sEsp">Espaçamento entre linhas (m)</label><input class="campo" id="sEsp" type="number" step="0.01" value="0.45"></div>
-          <div><label for="sGer">Germinação (%)</label><input class="campo" id="sGer" type="number" step="1" value="85"></div>
-          <div><label for="sSob">Sobrevivência no campo (%)</label><input class="campo" id="sSob" type="number" step="1" value="90"><small>Perdas por pragas, doenças e plantio</small></div>
+          <div><label for="sGer">Germinação (%)</label><input class="campo" id="sGer" data-neutro="100" type="number" step="1" value="85"></div>
+          <div><label for="sSob">Sobrevivência no campo (%)</label><input class="campo" id="sSob" data-neutro="100" type="number" step="1" value="90"><small>Perdas por pragas, doenças e plantio</small></div>
           <div><label for="sPMS">Massa de mil sementes (g)</label><input class="campo" id="sPMS" type="number" step="1" value="160"></div>
           <div><label for="sArea">Área (ha)</label><input class="campo" id="sArea" type="number" step="0.1" value="1"></div>
         </div>
@@ -204,31 +219,54 @@
   <section class="calc-sec" id="produtividade" hidden>
     <div class="calc">
       <div class="painel-calc">
-        <h2>Estimativa de produtividade</h2>
-        <p>Estimativa antes da colheita a partir dos componentes de produção. Conte em vários pontos do talhão e use a média.</p>
+        <h2>Produtividade</h2>
+        <p>Escolha como calcular: pelo peso de uma amostra colhida, pelo total colhido no talhão ou pelos componentes de produção.</p>
+        <div class="chips" id="pMetodos" style="margin-top:1rem">
+          <button class="chip ativo" data-met="amostra">Amostra (peso e área)</button>
+          <button class="chip" data-met="talhao">Talhão (total colhido)</button>
+          <button class="chip" data-met="comp">Componentes</button>
+        </div>
         <div class="campos">
-          <div class="inteiro"><label for="pCult">Cultura</label>
+          <!-- amostra -->
+          <div class="m-amostra"><label for="aLin">Número de linhas colhidas</label><input class="campo" id="aLin" type="number" step="1" value="2"></div>
+          <div class="m-amostra"><label for="aComp">Comprimento das linhas (m)</label><input class="campo" id="aComp" type="number" step="0.5" value="5"></div>
+          <div class="m-amostra"><label for="aEsp">Espaçamento entre linhas (m)</label><input class="campo" id="aEsp" type="number" step="0.01" value="0.45"></div>
+          <div class="m-amostra"><label for="aM2">Ou área colhida (m²)</label><input class="campo" id="aM2" type="number" step="0.1" placeholder="opcional"><small>Preencha se não foi por linhas</small></div>
+          <div class="m-amostra"><label for="aPeso">Peso dos grãos</label><input class="campo" id="aPeso" type="number" step="1" value="1500"></div>
+          <div class="m-amostra"><label for="aUn">Unidade do peso</label><select class="campo" id="aUn"><option value="0.001">gramas (g)</option><option value="1">quilos (kg)</option></select></div>
+          <!-- talhão -->
+          <div class="m-talhao" hidden><label for="tPeso">Total colhido</label><input class="campo" id="tPeso" type="number" step="1" value="520"></div>
+          <div class="m-talhao" hidden><label for="tUn">Unidade</label><select class="campo" id="tUn"><option value="60">sacas de 60 kg</option><option value="1">quilos (kg)</option><option value="1000">toneladas (t)</option></select></div>
+          <div class="m-talhao inteiro" hidden><label for="tHa">Área colhida (ha)</label><input class="campo" id="tHa" type="number" step="0.1" value="8"></div>
+          <!-- umidade (amostra e talhão) -->
+          <div class="m-peso"><label for="pU">Umidade dos grãos (%)</label><input class="campo" id="pU" data-neutro="" data-junto="pUp" data-ligado="nao" type="number" step="0.1" value="18"><small>Ligue para corrigir o peso pela umidade</small></div>
+          <div class="m-peso"><label for="pUp">Umidade padrão (%)</label><input class="campo" id="pUp" type="number" step="0.5" value="13">
+            <div class="chips"><button class="chip" data-pup="13">13 (pesquisa)</button><button class="chip" data-pup="14">Soja 14</button><button class="chip" data-pup="14.5">Milho 14,5</button></div></div>
+          <!-- componentes -->
+          <div class="m-comp inteiro" hidden><label for="pCult">Cultura</label>
             <select class="campo" id="pCult"><option value="soja">Soja</option><option value="milho">Milho</option></select></div>
-          <div><label for="pPlM">Plantas por metro</label><input class="campo" id="pPlM" type="number" step="0.1" value="12"></div>
-          <div><label for="pEsp">Espaçamento entre linhas (m)</label><input class="campo" id="pEsp" type="number" step="0.01" value="0.45"></div>
-          <div class="so-soja"><label for="pVag">Vagens por planta</label><input class="campo" id="pVag" type="number" step="1" value="40"></div>
-          <div class="so-soja"><label for="pGrV">Grãos por vagem</label><input class="campo" id="pGrV" type="number" step="0.1" value="2.3"></div>
-          <div class="so-milho" hidden><label for="pEspP">Espigas por planta</label><input class="campo" id="pEspP" type="number" step="0.1" value="1"></div>
-          <div class="so-milho" hidden><label for="pFil">Fileiras por espiga</label><input class="campo" id="pFil" type="number" step="2" value="16"></div>
-          <div class="so-milho" hidden><label for="pGrF">Grãos por fileira</label><input class="campo" id="pGrF" type="number" step="1" value="35"></div>
-          <div><label for="pPMG">Massa de mil grãos (g)</label><input class="campo" id="pPMG" type="number" step="1" value="160"><small>Soja: 140–200 g · Milho: 280–380 g</small></div>
-          <div><label for="pAj">Desconto de segurança (%)</label><input class="campo" id="pAj" type="number" step="1" value="10"><small>Compensa perdas e grãos mal formados</small></div>
-          <div><label for="pArea">Área (ha)</label><input class="campo" id="pArea" type="number" step="0.1" value="1"></div>
+          <div class="m-comp" hidden><label for="pPlM">Plantas por metro</label><input class="campo" id="pPlM" type="number" step="0.1" value="12"></div>
+          <div class="m-comp" hidden><label for="pEsp">Espaçamento entre linhas (m)</label><input class="campo" id="pEsp" type="number" step="0.01" value="0.45"></div>
+          <div class="m-comp so-soja" hidden><label for="pVag">Vagens por planta</label><input class="campo" id="pVag" type="number" step="1" value="40"></div>
+          <div class="m-comp so-soja" hidden><label for="pGrV">Grãos por vagem</label><input class="campo" id="pGrV" type="number" step="0.1" value="2.3"></div>
+          <div class="m-comp so-milho" hidden><label for="pEspP">Espigas por planta</label><input class="campo" id="pEspP" type="number" step="0.1" value="1"></div>
+          <div class="m-comp so-milho" hidden><label for="pFil">Fileiras por espiga</label><input class="campo" id="pFil" type="number" step="2" value="16"></div>
+          <div class="m-comp so-milho" hidden><label for="pGrF">Grãos por fileira</label><input class="campo" id="pGrF" type="number" step="1" value="35"></div>
+          <div class="m-comp" hidden><label for="pPMG">Massa de mil grãos (g)</label><input class="campo" id="pPMG" type="number" step="1" value="160"><small>Soja: 140–200 g · Milho: 280–380 g</small></div>
+          <div class="m-comp" hidden><label for="pAj">Desconto de segurança (%)</label><input class="campo" id="pAj" data-neutro="0" type="number" step="1" value="10"><small>Compensa perdas e grãos mal formados</small></div>
+          <!-- todos -->
+          <div class="m-extrap inteiro"><label for="pArea">Área total da lavoura (ha)</label><input class="campo" id="pArea" type="number" step="0.1" value="1"><small>Para estimar a produção total</small></div>
         </div>
       </div>
       <div class="resultado" aria-live="polite">
-        <h3>Produtividade estimada</h3>
+        <h3>Produtividade</h3>
         <div class="grande" id="rProd">—</div>
         <div class="linha-res"><span>Em quilos por hectare</span><span id="rProdKg">—</span></div>
-        <div class="linha-res"><span>Plantas por hectare</span><span id="rProdPl">—</span></div>
-        <div class="linha-res"><span>Grãos por m²</span><span id="rProdGr">—</span></div>
-        <div class="linha-res"><span>Produção na área</span><span id="rProdTot">—</span></div>
-        <p class="formula"><code id="fProd">kg/ha = plantas/m² × vagens × grãos/vagem × PMG ÷ 100</code></p>
+        <div class="linha-res"><span>Em toneladas por hectare</span><span id="rProdT">—</span></div>
+        <div class="linha-res"><span id="rProdL3n">—</span><span id="rProdL3">—</span></div>
+        <div class="linha-res m-extrap"><span>Produção na lavoura</span><span id="rProdTot">—</span></div>
+        <div class="alerta" id="rProdAl" hidden></div>
+        <p class="formula"><code id="fProd">—</code></p>
       </div>
     </div>
   </section>
@@ -241,10 +279,10 @@
         <p>Desconto aplicado no armazém: quanto do peso colhido vira grão comercial no padrão.</p>
         <div class="campos">
           <div class="inteiro"><label for="uPB">Peso bruto colhido (kg)</label><input class="campo" id="uPB" type="number" step="100" value="30000"></div>
-          <div><label for="uU">Umidade do grão (%)</label><input class="campo" id="uU" type="number" step="0.1" value="18"></div>
+          <div><label for="uU">Umidade do grão (%)</label><input class="campo" id="uU" data-neutro="" data-junto="uUp" type="number" step="0.1" value="18"></div>
           <div><label for="uUp">Umidade padrão (%)</label><input class="campo" id="uUp" type="number" step="0.5" value="14">
             <div class="chips"><button class="chip" data-up="14">Soja 14</button><button class="chip" data-up="14.5">Milho 14,5</button></div></div>
-          <div><label for="uI">Impureza (%)</label><input class="campo" id="uI" type="number" step="0.1" value="2"></div>
+          <div><label for="uI">Impureza (%)</label><input class="campo" id="uI" data-neutro="" data-junto="uIp" type="number" step="0.1" value="2"></div>
           <div><label for="uIp">Impureza tolerada (%)</label><input class="campo" id="uIp" type="number" step="0.5" value="1"></div>
           <div><label for="uArea">Área colhida (ha)</label><input class="campo" id="uArea" type="number" step="0.1" value="8"></div>
         </div>
@@ -270,7 +308,7 @@
           <div><label for="lGr">Grãos encontrados</label><input class="campo" id="lGr" type="number" step="1" value="60"><small>Some vagens/espigas debulhadas também</small></div>
           <div><label for="lArea">Área da armação (m²)</label><input class="campo" id="lArea" type="number" step="0.5" value="2"></div>
           <div><label for="lPMG">Massa de mil grãos (g)</label><input class="campo" id="lPMG" type="number" step="1" value="160"></div>
-          <div><label for="lPreco">Preço da saca (R$)</label><input class="campo" id="lPreco" type="number" step="1" value="120"></div>
+          <div><label for="lPreco">Preço da saca (R$)</label><input class="campo" id="lPreco" data-neutro="" type="number" step="1" value="120"></div>
           <div class="inteiro"><label for="lHa">Área do talhão (ha)</label><input class="campo" id="lHa" type="number" step="1" value="100"></div>
         </div>
       </div>
@@ -339,6 +377,98 @@
     </div>
   </section>
 
+  <!-- ESTANDE -->
+  <section class="calc-sec" id="estande" hidden>
+    <div class="calc">
+      <div class="painel-calc">
+        <h2>Estande de plantas</h2>
+        <p>Conte as plantas em alguns metros de linha, em vários pontos do talhão, para saber a população que realmente nasceu.</p>
+        <div class="campos">
+          <div><label for="ePl">Plantas contadas</label><input class="campo" id="ePl" type="number" step="1" value="58"></div>
+          <div><label for="eM">Metros de linha contados</label><input class="campo" id="eM" type="number" step="0.5" value="5"><small>Some os metros de todos os pontos</small></div>
+          <div><label for="eEsp">Espaçamento entre linhas (m)</label><input class="campo" id="eEsp" type="number" step="0.01" value="0.45"></div>
+          <div><label for="eDes">População desejada (plantas/ha)</label><input class="campo" id="eDes" data-neutro="" type="number" step="1000" value="300000"><small>Para comparar com o planejado</small></div>
+        </div>
+      </div>
+      <div class="resultado" aria-live="polite">
+        <h3>População no campo</h3>
+        <div class="grande" id="rEst">—</div>
+        <div class="linha-res"><span>Plantas por metro</span><span id="rEstM">—</span></div>
+        <div class="linha-res"><span>Plantas por m²</span><span id="rEstM2">—</span></div>
+        <div class="linha-res"><span>Em relação ao desejado</span><span id="rEstPct">—</span></div>
+        <div class="alerta" id="rEstAl" hidden></div>
+        <p class="formula"><code>Plantas/ha = plantas ÷ metros ÷ espaçamento × 10.000</code></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ADUBO SIMPLES -->
+  <section class="calc-sec" id="simples" hidden>
+    <div class="calc">
+      <div class="painel-calc">
+        <h2>Adubo simples</h2>
+        <p>Quanto aplicar de um adubo simples para fornecer a dose recomendada de nutriente (por exemplo, N em cobertura com ureia).</p>
+        <div class="campos">
+          <div class="inteiro"><label for="aProd">Adubo</label>
+            <select class="campo" id="aProd">
+              <option value="45|N">Ureia (45% N)</option>
+              <option value="20|N">Sulfato de amônio (20% N)</option>
+              <option value="33|N">Nitrato de amônio (33% N)</option>
+              <option value="52|P₂O₅">MAP (52% P₂O₅)</option>
+              <option value="46|P₂O₅">DAP (46% P₂O₅)</option>
+              <option value="18|P₂O₅">Superfosfato simples (18% P₂O₅)</option>
+              <option value="41|P₂O₅">Superfosfato triplo (41% P₂O₅)</option>
+              <option value="58|K₂O">Cloreto de potássio – KCl (58% K₂O)</option>
+              <option value="50|K₂O">Sulfato de potássio (50% K₂O)</option>
+              <option value="outro|nutriente">Outro (digitar a garantia)</option>
+            </select></div>
+          <div><label for="aGar">Garantia do adubo (%)</label><input class="campo" id="aGar" type="number" step="1" value="45"><small>Teor do nutriente no rótulo</small></div>
+          <div><label for="aDose">Dose recomendada (kg/ha do nutriente)</label><input class="campo" id="aDose" type="number" step="5" value="90"></div>
+          <div><label for="aEf">Aproveitamento (%)</label><input class="campo" id="aEf" data-neutro="100" data-ligado="nao" type="number" step="5" value="70"><small>Ligue para compensar perdas, como volatilização da ureia</small></div>
+          <div><label for="aArea">Área (ha)</label><input class="campo" id="aArea" type="number" step="0.1" value="10"></div>
+          <div class="inteiro"><label for="aPreco">Preço do adubo (R$/t)</label><input class="campo" id="aPreco" data-neutro="" data-ligado="nao" type="number" step="50" value="3200"></div>
+        </div>
+      </div>
+      <div class="resultado" aria-live="polite">
+        <h3>Dose do adubo</h3>
+        <div class="grande" id="rSimp">—</div>
+        <div class="linha-res"><span>Sacos de 50 kg por ha</span><span id="rSimpSc">—</span></div>
+        <div class="linha-res"><span>Total para a área</span><span id="rSimpTot">—</span></div>
+        <div class="linha-res"><span>Custo por hectare</span><span id="rSimpR">—</span></div>
+        <div class="linha-res"><span>Custo na área</span><span id="rSimpRT">—</span></div>
+        <p class="formula"><code>kg/ha de adubo = dose do nutriente × 100 ÷ garantia (÷ aproveitamento)</code></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- RENDIMENTO DE MÁQUINA -->
+  <section class="calc-sec" id="maquina" hidden>
+    <div class="calc">
+      <div class="painel-calc">
+        <h2>Rendimento de máquina</h2>
+        <p>Quantos hectares por hora a máquina faz e quanto tempo e diesel a operação vai levar.</p>
+        <div class="campos">
+          <div><label for="mLarg">Largura de trabalho (m)</label><input class="campo" id="mLarg" type="number" step="0.5" value="9"><small>Plantadeira: linhas × espaçamento</small></div>
+          <div><label for="mVel">Velocidade (km/h)</label><input class="campo" id="mVel" type="number" step="0.5" value="6"></div>
+          <div><label for="mEf">Eficiência de campo (%)</label><input class="campo" id="mEf" data-neutro="100" type="number" step="5" value="70"><small>Tempo perdido em manobras, abastecimento etc.</small></div>
+          <div><label for="mArea">Área (ha)</label><input class="campo" id="mArea" type="number" step="1" value="100"></div>
+          <div><label for="mHd">Horas de trabalho por dia</label><input class="campo" id="mHd" type="number" step="1" value="10"></div>
+          <div><label for="mDiesel">Consumo de diesel (L/h)</label><input class="campo" id="mDiesel" data-neutro="" type="number" step="1" value="18"></div>
+        </div>
+      </div>
+      <div class="resultado" aria-live="polite">
+        <h3>Capacidade de campo</h3>
+        <div class="grande" id="rMaq">—</div>
+        <div class="linha-res"><span>Hectares por dia</span><span id="rMaqDia">—</span></div>
+        <div class="linha-res"><span>Horas para a área</span><span id="rMaqH">—</span></div>
+        <div class="linha-res"><span>Dias para a área</span><span id="rMaqD">—</span></div>
+        <div class="linha-res"><span>Diesel por hectare</span><span id="rMaqLha">—</span></div>
+        <div class="linha-res"><span>Diesel total</span><span id="rMaqL">—</span></div>
+        <p class="formula"><code>ha/h = largura (m) × velocidade (km/h) × eficiência ÷ 10</code></p>
+      </div>
+    </div>
+  </section>
+
   <!-- CONVERSÕES -->
   <section class="calc-sec" id="conversoes" hidden>
     <div class="calc">
@@ -383,7 +513,34 @@
 <script>
 (function () {
   const $ = (s) => document.querySelector(s);
-  const n = (id) => { const v = parseFloat(String($(id).value).replace(",", ".")); return isNaN(v) ? 0 : v; };
+  const desligado = (id) => $(id).disabled;
+  const n = (id) => {
+    const el = $(id);
+    if (el.disabled && el.dataset.neutro) return parseFloat(el.dataset.neutro);
+    const v = parseFloat(String(el.value).replace(",", ".")); return isNaN(v) ? 0 : v;
+  };
+
+  /* Liga/desliga das variáveis opcionais: campos com data-neutro ganham um botão.
+     Desligada, a variável sai da conta (vale o valor neutro). */
+  document.querySelectorAll("[data-neutro]").forEach((el) => {
+    const rot = document.querySelector(`label[for="${el.id}"]`);
+    const junto = el.dataset.junto ? document.getElementById(el.dataset.junto) : null;
+    const box = document.createElement("label");
+    box.className = "liga";
+    box.innerHTML = `<input type="checkbox" ${el.dataset.ligado === "nao" ? "" : "checked"}><span class="liga-trilho"></span><span class="liga-txt"></span>`;
+    rot.classList.add("rotulo-liga");
+    rot.after(box);
+    const ck = box.querySelector("input");
+    ck.setAttribute("aria-label", "Usar " + rot.textContent + " no cálculo");
+    const aplicar = () => {
+      el.disabled = !ck.checked; if (junto) junto.disabled = !ck.checked;
+      el.closest("div").classList.toggle("desligado", !ck.checked);
+      if (junto) junto.closest("div").classList.toggle("desligado", !ck.checked);
+      box.querySelector(".liga-txt").textContent = ck.checked ? "no cálculo" : "fora do cálculo";
+    };
+    ck.addEventListener("change", () => { aplicar(); todas(); });
+    aplicar();
+  });
   const fmt = (v, casas = 2) => v.toLocaleString("pt-BR", { minimumFractionDigits: casas, maximumFractionDigits: casas });
 
   /* cabeçalho, tema e menu */
@@ -486,27 +643,64 @@
   }
 
   /* PRODUTIVIDADE */
+  let metodo = "amostra";
+  const vazio = (id) => String($(id).value).trim() === "";
   function produtividade() {
+    const sec = $("#produtividade");
+    sec.querySelectorAll(".m-amostra").forEach((e) => (e.hidden = metodo !== "amostra"));
+    sec.querySelectorAll(".m-talhao").forEach((e) => (e.hidden = metodo !== "talhao"));
+    sec.querySelectorAll(".m-peso").forEach((e) => (e.hidden = metodo === "comp"));
+    sec.querySelectorAll(".m-extrap").forEach((e) => (e.hidden = metodo === "talhao"));
     const milho = $("#pCult").value === "milho";
-    document.querySelectorAll(".so-soja").forEach((e) => (e.hidden = milho));
-    document.querySelectorAll(".so-milho").forEach((e) => (e.hidden = !milho));
-    const esp = n("#pEsp"), plM2 = esp ? n("#pPlM") / esp : 0, pmg = n("#pPMG"), aj = 1 - n("#pAj") / 100;
-    const grM2 = milho ? plM2 * n("#pEspP") * n("#pFil") * n("#pGrF") : plM2 * n("#pVag") * n("#pGrV");
-    const kg = grM2 * pmg / 100 * aj;
+    sec.querySelectorAll(".m-comp").forEach((e) => (e.hidden = metodo !== "comp"
+      || (e.classList.contains("so-soja") && milho) || (e.classList.contains("so-milho") && !milho)));
+
+    // correção de umidade (só quando informada)
+    const U = n("#pU"), Up = n("#pUp");
+    const corr = metodo !== "comp" && !desligado("#pU") && Up < 100 ? (100 - U) / (100 - Up) : 1;
+    const al = $("#rProdAl"); al.hidden = true;
+    let kg = 0, l3n = "", l3 = "", form = "", total = null;
+
+    if (metodo === "amostra") {
+      const m2 = !vazio("#aM2") ? n("#aM2") : n("#aLin") * n("#aComp") * n("#aEsp");
+      const pesoKg = n("#aPeso") * parseFloat($("#aUn").value);
+      kg = m2 ? pesoKg / m2 * 10000 * corr : 0;
+      l3n = "Área útil colhida"; l3 = fmt(m2, 2) + " m²";
+      form = "kg/ha = peso (kg) ÷ área útil (m²) × 10.000" + (corr !== 1 ? " × (100 − U)/(100 − U padrão)" : "");
+      if (m2 && m2 < 2) { al.hidden = false; al.textContent = "Amostra muito pequena: use pelo menos 2 a 4 m² para o resultado ser confiável."; }
+    } else if (metodo === "talhao") {
+      const ha = n("#tHa"), totKg = n("#tPeso") * parseFloat($("#tUn").value) * corr;
+      kg = ha ? totKg / ha : 0; total = totKg;
+      l3n = "Total colhido" + (corr !== 1 ? " (corrigido)" : ""); l3 = fmt(totKg / 60, 1) + " sacas";
+      form = "kg/ha = total colhido (kg) ÷ área (ha)" + (corr !== 1 ? " × (100 − U)/(100 − U padrão)" : "");
+    } else {
+      const esp = n("#pEsp"), plM2 = esp ? n("#pPlM") / esp : 0;
+      const grM2 = milho ? plM2 * n("#pEspP") * n("#pFil") * n("#pGrF") : plM2 * n("#pVag") * n("#pGrV");
+      kg = grM2 * n("#pPMG") / 100 * (1 - n("#pAj") / 100);
+      l3n = "Plantas por hectare"; l3 = fmt(plM2 * 10000, 0);
+      form = milho ? "kg/ha = plantas/m² × espigas × fileiras × grãos/fileira × PMG ÷ 100"
+                   : "kg/ha = plantas/m² × vagens × grãos/vagem × PMG ÷ 100";
+    }
+    if (corr !== 1) { al.hidden = false; al.className = "alerta ok"; al.textContent = "Corrigido para " + fmt(Up, 1) + "% de umidade (fator " + fmt(corr, 3) + ")."; }
+    else al.className = "alerta";
     $("#rProd").innerHTML = fmt(kg / 60, 1) + "<small>sc/ha</small>";
     $("#rProdKg").textContent = fmt(kg, 0) + " kg/ha";
-    $("#rProdPl").textContent = fmt(plM2 * 10000, 0);
-    $("#rProdGr").textContent = fmt(grM2, 0);
+    $("#rProdT").textContent = fmt(kg / 1000, 2) + " t/ha";
+    $("#rProdL3n").textContent = l3n; $("#rProdL3").textContent = l3;
     $("#rProdTot").textContent = fmt(kg * n("#pArea") / 60, 0) + " sacas";
-    $("#fProd").textContent = milho ? "kg/ha = plantas/m² × espigas × fileiras × grãos/fileira × PMG ÷ 100"
-                                    : "kg/ha = plantas/m² × vagens × grãos/vagem × PMG ÷ 100";
+    $("#fProd").textContent = form;
   }
+  document.querySelectorAll("#pMetodos .chip").forEach((b) => b.addEventListener("click", () => {
+    document.querySelectorAll("#pMetodos .chip").forEach((x) => x.classList.toggle("ativo", x === b));
+    metodo = b.dataset.met; produtividade();
+  }));
+  document.querySelectorAll("[data-pup]").forEach((b) => b.addEventListener("click", () => { $("#pUp").value = b.dataset.pup; produtividade(); }));
 
   /* UMIDADE E IMPUREZA */
   function colheita() {
     const pb = n("#uPB"), U = n("#uU"), Up = n("#uUp"), I = n("#uI"), Ip = n("#uIp"), area = n("#uArea");
     if (Up >= 100 || Ip >= 100) return;
-    const fI = I > Ip ? (100 - I) / (100 - Ip) : 1, fU = U > Up ? (100 - U) / (100 - Up) : 1;
+    const fI = !desligado("#uI") && I > Ip ? (100 - I) / (100 - Ip) : 1, fU = !desligado("#uU") && U > Up ? (100 - U) / (100 - Up) : 1;
     const pl = pb * fI * fU;
     $("#rUPL").innerHTML = fmt(pl, 0) + "<small>kg</small>";
     $("#rUSc").textContent = fmt(pl / 60, 1);
@@ -518,11 +712,11 @@
   function perdas() {
     const a = n("#lArea");
     if (!a) return;
-    const kg = n("#lGr") * n("#lPMG") / 1000 / a * 10, sc = kg / 60, preco = n("#lPreco");
+    const kg = n("#lGr") * n("#lPMG") / 1000 / a * 10, sc = kg / 60, preco = desligado("#lPreco") ? 0 : n("#lPreco");
     $("#rPerda").innerHTML = fmt(kg, 1) + "<small>kg/ha</small>";
     $("#rPerdaSc").textContent = fmt(sc, 2) + " sc/ha";
-    $("#rPerdaR").textContent = "R$ " + fmt(sc * preco);
-    $("#rPerdaTot").textContent = "R$ " + fmt(sc * preco * n("#lHa"));
+    $("#rPerdaR").textContent = preco ? "R$ " + fmt(sc * preco) : "—";
+    $("#rPerdaTot").textContent = preco ? "R$ " + fmt(sc * preco * n("#lHa")) : "—";
     const al = $("#rPerdaAl");
     al.hidden = false;
     al.className = sc <= 1 ? "alerta ok" : "alerta";
@@ -560,7 +754,58 @@
       : "Faltam " + fmt(pe - prod, 1) + " sc/ha para pagar o custo.";
   }
 
-  const todas = () => { calagem(); gessagem(); npk(); semeadura(); produtividade(); colheita(); perdas(); pulverizacao(); custos(); conversao(); };
+  /* ESTANDE */
+  function estande() {
+    const m = n("#eM"), esp = n("#eEsp");
+    if (!m || !esp) return;
+    const porM = n("#ePl") / m, ha = porM / esp * 10000;
+    $("#rEst").innerHTML = fmt(ha, 0) + "<small>plantas/ha</small>";
+    $("#rEstM").textContent = fmt(porM, 1);
+    $("#rEstM2").textContent = fmt(ha / 10000, 1);
+    const al = $("#rEstAl");
+    if (desligado("#eDes") || !n("#eDes")) { $("#rEstPct").textContent = "—"; al.hidden = true; return; }
+    const pct = ha / n("#eDes") * 100;
+    $("#rEstPct").textContent = fmt(pct, 0) + "%";
+    al.hidden = false;
+    al.className = pct >= 85 ? "alerta ok" : "alerta";
+    al.textContent = pct >= 85 ? "Estande adequado (85% ou mais do planejado)."
+      : "Estande abaixo de 85% do planejado. Avalie falhas de plantio, germinação e pragas iniciais.";
+  }
+
+  /* ADUBO SIMPLES */
+  function simples() {
+    const g = n("#aGar"), ef = n("#aEf") / 100, area = n("#aArea");
+    if (!g || !ef) return;
+    const kg = n("#aDose") * 100 / g / ef;
+    $("#rSimp").innerHTML = fmt(kg, 0) + "<small>kg/ha</small>";
+    $("#rSimpSc").textContent = fmt(kg / 50, 1);
+    $("#rSimpTot").textContent = kg * area >= 1000 ? fmt(kg * area / 1000) + " t" : fmt(kg * area, 0) + " kg";
+    const preco = desligado("#aPreco") ? 0 : n("#aPreco");
+    $("#rSimpR").textContent = preco ? "R$ " + fmt(kg / 1000 * preco) : "—";
+    $("#rSimpRT").textContent = preco ? "R$ " + fmt(kg * area / 1000 * preco) : "—";
+  }
+  $("#aProd").addEventListener("change", () => {
+    const [gar, nut] = $("#aProd").value.split("|");
+    if (gar !== "outro") $("#aGar").value = gar;
+    $("label[for=aDose]").textContent = "Dose recomendada (kg/ha de " + nut + ")";
+    todas();
+  });
+
+  /* RENDIMENTO DE MÁQUINA */
+  function maquina() {
+    const haH = n("#mLarg") * n("#mVel") * n("#mEf") / 100 / 10, area = n("#mArea"), hd = n("#mHd");
+    if (!haH) return;
+    const horas = area / haH;
+    $("#rMaq").innerHTML = fmt(haH, 2) + "<small>ha/h</small>";
+    $("#rMaqDia").textContent = fmt(haH * hd, 1) + " ha";
+    $("#rMaqH").textContent = fmt(horas, 1) + " h";
+    $("#rMaqD").textContent = hd ? fmt(horas / hd, 1) + " dias" : "—";
+    const dsl = desligado("#mDiesel") ? 0 : n("#mDiesel");
+    $("#rMaqLha").textContent = dsl ? fmt(dsl / haH, 1) + " L/ha" : "—";
+    $("#rMaqL").textContent = dsl ? fmt(dsl * horas, 0) + " L" : "—";
+  }
+
+  const todas = () => { calagem(); gessagem(); npk(); semeadura(); estande(); simples(); produtividade(); colheita(); perdas(); pulverizacao(); maquina(); custos(); conversao(); };
   document.querySelectorAll("input, select").forEach((el) => el.addEventListener("input", todas));
   document.querySelectorAll("[data-v2]").forEach((b) => b.addEventListener("click", () => { $("#cV2").value = b.dataset.v2; todas(); }));
   document.querySelectorAll("[data-f]").forEach((b) => b.addEventListener("click", () => { $("#nForm").value = b.dataset.f; todas(); }));
