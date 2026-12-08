@@ -120,7 +120,7 @@
           <div><label for="cT">CTC a pH 7 — T (cmolc/dm³)</label><input class="campo" id="cT" type="number" step="0.01" value="7.5"><small>Também chamada de CTC potencial</small></div>
           <div><label for="cPRNT">PRNT do calcário (%)</label><input class="campo" id="cPRNT" data-neutro="100" type="number" step="1" value="80"></div>
           <div><label for="cProf">Profundidade de incorporação (cm)</label><input class="campo" id="cProf" data-neutro="20" type="number" step="1" value="20"></div>
-          <div><label for="cArea">Área (ha)</label><input class="campo" id="cArea" type="number" step="0.1" value="1"></div>
+          <div><label for="cArea">Área (ha)</label><input class="campo" id="cArea" data-neutro="" type="number" step="0.1" value="1"></div>
         </div>
       </div>
       <div class="resultado" aria-live="polite">
@@ -146,7 +146,7 @@
             <select class="campo" id="gCult"><option value="50">Anual (soja, milho, algodão)</option><option value="75">Perene (café, citros)</option></select></div>
           <div><label for="gCa">Ca em 20–40 cm (cmolc/dm³)</label><input class="campo" id="gCa" type="number" step="0.01" value="0.4"></div>
           <div><label for="gM">Saturação por Al (m%) em 20–40 cm</label><input class="campo" id="gM" type="number" step="1" value="25"></div>
-          <div class="inteiro"><label for="gArea">Área (ha)</label><input class="campo" id="gArea" type="number" step="0.1" value="1"></div>
+          <div class="inteiro"><label for="gArea">Área (ha)</label><input class="campo" id="gArea" data-neutro="" type="number" step="0.1" value="1"></div>
         </div>
       </div>
       <div class="resultado" aria-live="polite">
@@ -173,7 +173,7 @@
           <div><label for="nK">K₂O recomendado (kg/ha)</label><input class="campo" id="nK" type="number" step="1" value="80"></div>
           <div><label for="nBase">Calcular a dose pelo</label>
             <select class="campo" id="nBase"><option value="P">P₂O₅</option><option value="N">N</option><option value="K">K₂O</option><option value="max">Nutriente que exige mais adubo</option></select></div>
-          <div class="inteiro"><label for="nArea">Área (ha)</label><input class="campo" id="nArea" type="number" step="0.1" value="1"></div>
+          <div class="inteiro"><label for="nArea">Área (ha)</label><input class="campo" id="nArea" data-neutro="" type="number" step="0.1" value="1"></div>
         </div>
       </div>
       <div class="resultado" aria-live="polite">
@@ -200,8 +200,8 @@
           <div><label for="sEsp">Espaçamento entre linhas (m)</label><input class="campo" id="sEsp" type="number" step="0.01" value="0.45"></div>
           <div><label for="sGer">Germinação (%)</label><input class="campo" id="sGer" data-neutro="100" type="number" step="1" value="85"></div>
           <div><label for="sSob">Sobrevivência no campo (%)</label><input class="campo" id="sSob" data-neutro="100" type="number" step="1" value="90"><small>Perdas por pragas, doenças e plantio</small></div>
-          <div><label for="sPMS">Massa de mil sementes (g)</label><input class="campo" id="sPMS" type="number" step="1" value="160"></div>
-          <div><label for="sArea">Área (ha)</label><input class="campo" id="sArea" type="number" step="0.1" value="1"></div>
+          <div><label for="sPMS">Massa de mil sementes (g)</label><input class="campo" id="sPMS" data-neutro="" data-ligado="nao" type="number" step="1" value="160"><small>Ligue só se quiser saber quantos kg de semente comprar (vem na embalagem)</small></div>
+          <div><label for="sArea">Área (ha)</label><input class="campo" id="sArea" data-neutro="" type="number" step="0.1" value="1"></div>
         </div>
       </div>
       <div class="resultado" aria-live="polite">
@@ -255,7 +255,7 @@
           <div class="m-comp" hidden><label for="pPMG">Massa de mil grãos (g)</label><input class="campo" id="pPMG" type="number" step="1" value="160"><small>Soja: 140–200 g · Milho: 280–380 g</small></div>
           <div class="m-comp" hidden><label for="pAj">Desconto de segurança (%)</label><input class="campo" id="pAj" data-neutro="0" type="number" step="1" value="10"><small>Compensa perdas e grãos mal formados</small></div>
           <!-- todos -->
-          <div class="m-extrap inteiro"><label for="pArea">Área total da lavoura (ha)</label><input class="campo" id="pArea" type="number" step="0.1" value="1"><small>Para estimar a produção total</small></div>
+          <div class="m-extrap inteiro"><label for="pArea">Área total da lavoura (ha)</label><input class="campo" id="pArea" data-neutro="" type="number" step="0.1" value="1"><small>Para estimar a produção total</small></div>
         </div>
       </div>
       <div class="resultado" aria-live="polite">
@@ -284,7 +284,7 @@
             <div class="chips"><button class="chip" data-up="14">Soja 14</button><button class="chip" data-up="14.5">Milho 14,5</button></div></div>
           <div><label for="uI">Impureza (%)</label><input class="campo" id="uI" data-neutro="" data-junto="uIp" type="number" step="0.1" value="2"></div>
           <div><label for="uIp">Impureza tolerada (%)</label><input class="campo" id="uIp" type="number" step="0.5" value="1"></div>
-          <div><label for="uArea">Área colhida (ha)</label><input class="campo" id="uArea" type="number" step="0.1" value="8"></div>
+          <div><label for="uArea">Área colhida (ha)</label><input class="campo" id="uArea" data-neutro="" type="number" step="0.1" value="8"></div>
         </div>
       </div>
       <div class="resultado" aria-live="polite">
@@ -307,9 +307,10 @@
         <div class="campos">
           <div><label for="lGr">Grãos encontrados</label><input class="campo" id="lGr" type="number" step="1" value="60"><small>Some vagens/espigas debulhadas também</small></div>
           <div><label for="lArea">Área da armação (m²)</label><input class="campo" id="lArea" type="number" step="0.5" value="2"></div>
-          <div><label for="lPMG">Massa de mil grãos (g)</label><input class="campo" id="lPMG" type="number" step="1" value="160"></div>
+          <div><label for="lPMG">Massa de mil grãos (g)</label><input class="campo" id="lPMG" type="number" step="1" value="150">
+            <div class="chips"><button class="chip" data-lpmg="150">Soja ~150</button><button class="chip" data-lpmg="300">Milho ~300</button></div><small>Não sabe? Use o valor típico da cultura</small></div>
           <div><label for="lPreco">Preço da saca (R$)</label><input class="campo" id="lPreco" data-neutro="" type="number" step="1" value="120"></div>
-          <div class="inteiro"><label for="lHa">Área do talhão (ha)</label><input class="campo" id="lHa" type="number" step="1" value="100"></div>
+          <div class="inteiro"><label for="lHa">Área do talhão (ha)</label><input class="campo" id="lHa" data-neutro="" type="number" step="1" value="100"></div>
         </div>
       </div>
       <div class="resultado" aria-live="polite">
@@ -334,9 +335,9 @@
           <div><label for="qVaz">Vazão por bico (L/min)</label><input class="campo" id="qVaz" type="number" step="0.01" value="0.8"></div>
           <div><label for="qVel">Velocidade (km/h)</label><input class="campo" id="qVel" type="number" step="0.5" value="6"></div>
           <div><label for="qEsp">Espaçamento entre bicos (m)</label><input class="campo" id="qEsp" type="number" step="0.05" value="0.5"></div>
-          <div><label for="qTq">Capacidade do tanque (L)</label><input class="campo" id="qTq" type="number" step="100" value="2000"></div>
-          <div><label for="qDose">Dose do produto (L ou kg/ha)</label><input class="campo" id="qDose" type="number" step="0.1" value="1.5"></div>
-          <div><label for="qArea">Área a aplicar (ha)</label><input class="campo" id="qArea" type="number" step="1" value="50"></div>
+          <div><label for="qTq">Capacidade do tanque (L)</label><input class="campo" id="qTq" data-neutro="" type="number" step="100" value="2000"></div>
+          <div><label for="qDose">Dose do produto (L ou kg/ha)</label><input class="campo" id="qDose" data-neutro="" type="number" step="0.1" value="1.5"></div>
+          <div><label for="qArea">Área a aplicar (ha)</label><input class="campo" id="qArea" data-neutro="" type="number" step="1" value="50"></div>
         </div>
       </div>
       <div class="resultado" aria-live="polite">
@@ -361,7 +362,7 @@
           <div><label for="eCusto">Custo de produção (R$/ha)</label><input class="campo" id="eCusto" type="number" step="100" value="5500"><small>Insumos, operações, arrendamento etc.</small></div>
           <div><label for="ePreco">Preço da saca (R$)</label><input class="campo" id="ePreco" type="number" step="1" value="120"></div>
           <div><label for="eProd">Produtividade esperada (sc/ha)</label><input class="campo" id="eProd" type="number" step="1" value="65"></div>
-          <div><label for="eArea">Área (ha)</label><input class="campo" id="eArea" type="number" step="1" value="100"></div>
+          <div><label for="eArea">Área (ha)</label><input class="campo" id="eArea" data-neutro="" type="number" step="1" value="100"></div>
         </div>
       </div>
       <div class="resultado" aria-live="polite">
@@ -425,7 +426,7 @@
           <div><label for="aGar">Garantia do adubo (%)</label><input class="campo" id="aGar" type="number" step="1" value="45"><small>Teor do nutriente no rótulo</small></div>
           <div><label for="aDose">Dose recomendada (kg/ha do nutriente)</label><input class="campo" id="aDose" type="number" step="5" value="90"></div>
           <div><label for="aEf">Aproveitamento (%)</label><input class="campo" id="aEf" data-neutro="100" data-ligado="nao" type="number" step="5" value="70"><small>Ligue para compensar perdas, como volatilização da ureia</small></div>
-          <div><label for="aArea">Área (ha)</label><input class="campo" id="aArea" type="number" step="0.1" value="10"></div>
+          <div><label for="aArea">Área (ha)</label><input class="campo" id="aArea" data-neutro="" type="number" step="0.1" value="10"></div>
           <div class="inteiro"><label for="aPreco">Preço do adubo (R$/t)</label><input class="campo" id="aPreco" data-neutro="" data-ligado="nao" type="number" step="50" value="3200"></div>
         </div>
       </div>
@@ -451,8 +452,8 @@
           <div><label for="mLarg">Largura de trabalho (m)</label><input class="campo" id="mLarg" type="number" step="0.5" value="9"><small>Plantadeira: linhas × espaçamento</small></div>
           <div><label for="mVel">Velocidade (km/h)</label><input class="campo" id="mVel" type="number" step="0.5" value="6"></div>
           <div><label for="mEf">Eficiência de campo (%)</label><input class="campo" id="mEf" data-neutro="100" type="number" step="5" value="70"><small>Tempo perdido em manobras, abastecimento etc.</small></div>
-          <div><label for="mArea">Área (ha)</label><input class="campo" id="mArea" type="number" step="1" value="100"></div>
-          <div><label for="mHd">Horas de trabalho por dia</label><input class="campo" id="mHd" type="number" step="1" value="10"></div>
+          <div><label for="mArea">Área (ha)</label><input class="campo" id="mArea" data-neutro="" type="number" step="1" value="100"></div>
+          <div><label for="mHd">Horas de trabalho por dia</label><input class="campo" id="mHd" data-neutro="" type="number" step="1" value="10"></div>
           <div><label for="mDiesel">Consumo de diesel (L/h)</label><input class="campo" id="mDiesel" data-neutro="" type="number" step="1" value="18"></div>
         </div>
       </div>
@@ -651,6 +652,7 @@
     sec.querySelectorAll(".m-talhao").forEach((e) => (e.hidden = metodo !== "talhao"));
     sec.querySelectorAll(".m-peso").forEach((e) => (e.hidden = metodo === "comp"));
     sec.querySelectorAll(".m-extrap").forEach((e) => (e.hidden = metodo === "talhao"));
+    $("#rProdTot").closest(".linha-res").hidden = metodo === "talhao" || desligado("#pArea");
     const milho = $("#pCult").value === "milho";
     sec.querySelectorAll(".m-comp").forEach((e) => (e.hidden = metodo !== "comp"
       || (e.classList.contains("so-soja") && milho) || (e.classList.contains("so-milho") && !milho)));
@@ -805,11 +807,28 @@
     $("#rMaqL").textContent = dsl ? fmt(dsl * horas, 0) + " L" : "—";
   }
 
-  const todas = () => { calagem(); gessagem(); npk(); semeadura(); estande(); simples(); produtividade(); colheita(); perdas(); pulverizacao(); maquina(); custos(); conversao(); };
+
+  /* Linhas de resultado que dependem de uma variável opcional: somem quando ela está desligada */
+  const DEPENDE = {
+    rNCtot: "cArea", rNGtot: "gArea", rDoseTot: "nArea",
+    rKg: "sPMS", rKgTot: "sPMS sArea",
+    rUScHa: "uArea", rPerdaR: "lPreco", rPerdaTot: "lPreco lHa",
+    rHaTq: "qTq", rProdTq: "qTq qDose", rTqs: "qTq qArea", rProdTotal: "qDose qArea",
+    rMaqDia: "mHd", rMaqH: "mArea", rMaqD: "mArea mHd", rMaqLha: "mDiesel", rMaqL: "mDiesel mArea",
+    rLucTot: "eArea", rEstPct: "eDes", rSimpTot: "aArea", rSimpR: "aPreco", rSimpRT: "aPreco aArea",
+  };
+  function dependencias() {
+    for (const [res, vars] of Object.entries(DEPENDE)) {
+      const linha = document.getElementById(res)?.closest(".linha-res");
+      if (linha) linha.hidden = vars.split(" ").some((v) => desligado("#" + v));
+    }
+  }
+  const todas = () => { calagem(); gessagem(); npk(); semeadura(); estande(); simples(); produtividade(); colheita(); perdas(); pulverizacao(); maquina(); custos(); conversao(); dependencias(); };
   document.querySelectorAll("input, select").forEach((el) => el.addEventListener("input", todas));
   document.querySelectorAll("[data-v2]").forEach((b) => b.addEventListener("click", () => { $("#cV2").value = b.dataset.v2; todas(); }));
   document.querySelectorAll("[data-f]").forEach((b) => b.addEventListener("click", () => { $("#nForm").value = b.dataset.f; todas(); }));
   document.querySelectorAll("[data-up]").forEach((b) => b.addEventListener("click", () => { $("#uUp").value = b.dataset.up; todas(); }));
+  document.querySelectorAll("[data-lpmg]").forEach((b) => b.addEventListener("click", () => { $("#lPMG").value = b.dataset.lpmg; todas(); }));
   document.querySelectorAll("[data-pop]").forEach((b) => b.addEventListener("click", () => { $("#sPop").value = b.dataset.pop; todas(); }));
   todas();
 })();
