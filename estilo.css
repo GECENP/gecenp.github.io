@@ -220,7 +220,11 @@ p { margin: 0 0 1em; }
 .noticia-link:hover { text-decoration: underline; }
 
 /* ===== Agro hoje ===== */
-.botao-chuva { display: flex; align-items: center; gap: .8rem; margin-top: 1rem; padding: .85rem 1rem; border-radius: 10px; background: #1d4e6b; color: #f3efe4; text-decoration: none; transition: transform .2s, background .2s; }
+.chuva-bloco { margin-top: 1rem; }
+.chuva-regiao { margin: .5rem 0 0; font-size: .82rem; color: var(--texto-suave); }
+.chuva-regiao a { color: var(--verde-medio); font-weight: 600; }
+[data-tema="escuro"] .chuva-regiao a { color: var(--ocre); }
+.botao-chuva { display: flex; align-items: center; gap: .8rem; padding: .85rem 1rem; border-radius: 10px; background: #1d4e6b; color: #f3efe4; text-decoration: none; transition: transform .2s, background .2s; }
 .botao-chuva:hover { background: #22597a; transform: translateY(-2px); }
 .botao-chuva svg { width: 30px; height: 30px; flex: none; }
 .botao-chuva strong { display: block; font-size: .95rem; }
