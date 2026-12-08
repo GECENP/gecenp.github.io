@@ -23,6 +23,14 @@ const METODOLOGIAS = [
   { titulo: "Flavonoides", descricao: "Extração de isoflavonas e quantificação em UPLC", formato: "DOCX", arquivo: "Metodologia-Flavonoides-GECENP.docx" },
   { titulo: "Vitaminas", descricao: "Extração ácida e análise em UPLC-PDA", formato: "DOCX", arquivo: "Metodologia-Vitaminas-GECENP.docx" },
   { titulo: "Enzimas", descricao: "Atividade enzimática antioxidante (SOD e outras)", formato: "DOCX", arquivo: "Metodologia-Enzimas-GECENP.docx" },
+  { titulo: "Material vegetal (macro e micronutrientes)", descricao: "Preparo, digestão nítrico-perclórica, K, Ca, Mg, P, S, micros, B e N (Boletim 78 – IAC)", formato: "DOCX", arquivo: "Metodologia-Material-Vegetal-GECENP.docx" },
+  { titulo: "Silício na planta", descricao: "Método amarelo: digestão com H₂O₂ + NaOH em autoclave e leitura a 410 nm", formato: "DOCX", arquivo: "Metodologia-Silicio-Planta-GECENP.docx" },
+  { titulo: "Boro – azometina-H", descricao: "Boro foliar e no solo (HCl quente), Metodologia Inside – UFMS", formato: "DOCX", arquivo: "Metodologia-Boro-Azometina-GECENP.docx" },
+  { titulo: "Carboidratos solúveis totais", descricao: "Fenol-sulfúrico (Dubois): três protocolos do laboratório, leitura a 490 nm", formato: "DOCX", arquivo: "Metodologia-Carboidratos-Soluveis-Totais-GECENP.docx" },
+  { titulo: "Atividade da urease", descricao: "Ensaio in vivo em folha e N-NH₄ pelo indofenol (636 nm)", formato: "DOCX", arquivo: "Metodologia-Atividade-Urease-GECENP.docx" },
+  { titulo: "Clorofila a e feofitina a", descricao: "Norma CETESB L5.306 – método espectrofotométrico", formato: "DOCX", arquivo: "Metodologia-Clorofila-a-Feofitina-CETESB-GECENP.docx" },
+  { titulo: "Soluções da casa de vegetação", descricao: "Hoagland & Arnon (1950) e rotina de Ca, Mg e B nos vasos", formato: "DOCX", arquivo: "Protocolo-Solucoes-Casa-de-Vegetacao-GECENP.docx" },
+  { titulo: "Inventário de reagentes", descricao: "Reagentes por código e local, reagentes por análise e lista de compras", formato: "DOCX", arquivo: "Inventario-Reagentes-Laboratorio-GECENP.docx" },
 ];
 
 /* Vídeos dos equipamentos.
