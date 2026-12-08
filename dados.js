@@ -9,7 +9,7 @@ const GRUPO = {
   repositorio: "GECENP/gecenp.github.io", // usuario/repositorio no GitHub (troque se mudar de conta)
   // Link da planilha do Google do grupo (mural, integrantes e área de membros).
   // Na planilha: Compartilhar > "Qualquer pessoa com o link: Leitor" > Copiar link, e cole aqui.
-  planilha: "",
+  planilha: "https://docs.google.com/spreadsheets/d/1o9BH_wGO1E93p0lQ6eV-VPAeIXSjn5IqV8bkJYSkqNM/edit",
   logo: "folhas.png",        // ícone do topo do site
   logoCompleto: "logo.png",  // logo inteiro, aparece em "Quem somos"
   nomeCompleto: "Grupo de Estudos do Cerrado em Nutrição de Plantas",
